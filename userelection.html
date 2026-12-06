@@ -1,0 +1,51 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Campaign</title>
+    <link rel="stylesheet" href="userelection.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="userelection.html" class="back-button">← </a>
+        <h1>Election Campaign</h1>
+        <span class="user-label">Citizen Portal</span>
+    </header>
+
+    <main class="container">
+
+        <section class="campaign-banner">
+            <span class="banner-label">VILLAGE ELECTIONS</span>
+            <h2 id="campaignTitle">Sarpanch Elections</h2>
+            <p id="campaignDate"></p>
+            <div class="banner-decoration">🌾</div>
+        </section>
+
+        <section class="section-heading">
+            <span class="eyebrow">KNOW YOUR CANDIDATES</span>
+            <h2>Meet the Candidates</h2>
+            <p>Explore the candidates contesting in the Sarpanch Elections.</p>
+        </section>
+
+        <section class="candidate-layout" id="candidateLayout">
+            <!-- Candidate cards are displayed using JavaScript -->
+        </section>
+
+        <p class="empty-message" id="emptyMessage" hidden>
+            Candidate information has not been published yet.
+        </p>
+
+        <footer>
+            <span>🌿 Village Citizen Service Portal</span>
+            <p>Stay informed. Participate in your village elections.</p>
+        </footer>
+
+    </main>
+
+    <script src="userelection.js"></script>
+</body>
+</html>

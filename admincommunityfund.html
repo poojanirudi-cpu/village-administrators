@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Community Fund Management</title>
+    <link rel="stylesheet" href="admincommunityfund.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="brand">🌿 Village Administrator</div>
+    <a href="admin_dashboard.html" class="back-btn">← </a>
+</header>
+
+
+<section class="hero">
+    <div class="money-particles" aria-hidden="true">
+        <span>₹</span><span>₹</span><span>₹</span>
+        <span>₹</span><span>₹</span><span>₹</span>
+        <span>₹</span><span>₹</span>
+    </div>
+
+    <div class="hero-content">
+        <span class="eyebrow">ADMINISTRATION PANEL</span>
+        <h1>Community Fund Management</h1>
+        <p>
+            Every contribution makes a difference.
+            Manage village funds, track donations and support community development.
+        </p>
+        <button class="primary-btn" onclick="openForm()">
+            ＋ Create New Fund
+        </button>
+    </div>
+
+    <div class="piggy-area">
+        <div class="coin coin-one">₹</div>
+        <div class="coin coin-two">₹</div>
+        <div class="coin coin-three">₹</div>
+        <div class="coin coin-four">₹</div>
+        <div class="coin coin-five">₹</div>
+        <div class="coin coin-six">₹</div>
+
+        <div class="piggy">🐷</div>
+        <div class="piggy-shadow"></div>
+
+        <div class="piggy-caption">
+            <strong>Village Community Fund</strong>
+            <span>Small contributions, big changes</span>
+        </div>
+    </div>
+</section>
+
+
+<main class="container">
+
+    <section class="stats">
+        <div class="stat-card">
+            <span>📁</span>
+            <p>Total Funds</p>
+            <h2 id="totalFunds">0</h2>
+        </div>
+        <div class="stat-card">
+            <span>🎯</span>
+            <p>Total Target</p>
+            <h2 id="totalTarget">₹0</h2>
+        </div>
+        <div class="stat-card">
+            <span>💰</span>
+            <p>Total Collected</p>
+            <h2 id="totalCollected">₹0</h2>
+        </div>
+        <div class="stat-card">
+            <span>🟢</span>
+            <p>Active Funds</p>
+            <h2 id="activeFunds">0</h2>
+        </div>
+    </section>
+
+    <section class="section-heading">
+        <div>
+            <h2>Manage Community Funds</h2>
+            <p>Create, update and monitor village fundraising activities.</p>
+        </div>
+        <button class="primary-btn" onclick="openForm()">＋ Add Fund</button>
+    </section>
+
+    <div class="toolbar">
+        <input type="search" id="searchFund" placeholder="Search community funds...">
+        <select id="filterStatus">
+            <option value="all">All Funds</option>
+            <option value="Active">Active</option>
+            <option value="Paused">Paused</option>
+            <option value="Closed">Closed</option>
+        </select>
+    </div>
+
+    <section id="fundGrid" class="fund-grid"></section>
+
+</main>
+
+<!-- CREATE / EDIT FUND FORM -->
+<div class="modal" id="fundModal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeForm()">×</button>
+
+        <h2 id="formTitle">Create Community Fund</h2>
+        <p class="modal-subtitle">Enter the details of the fundraising initiative.</p>
+
+        <form id="fundForm">
+            <input type="hidden" id="fundId">
+
+            <label>Fund Name</label>
+            <input type="text" id="fundName" placeholder="Example: Village Road Development" required>
+
+            <label>Fund Category</label>
+            <select id="fundCategory" required>
+                <option value="">Select category</option>
+                <option>Village Development</option>
+                <option>Education</option>
+                <option>Healthcare</option>
+                <option>Water Supply</option>
+                <option>Old Age Support</option>
+                <option>Emergency Support</option>
+                <option>Other</option>
+            </select>
+
+            <label>Purpose / Description</label>
+            <textarea id="fundDescription" rows="3"
+                placeholder="Explain why this fund is being created..." required></textarea>
+
+            <div class="form-row">
+                <div>
+                    <label>Target Amount (₹)</label>
+                    <input type="number" id="fundTarget" min="1" placeholder="50000" required>
+                </div>
+                <div>
+                    <label>Deadline</label>
+                    <input type="date" id="fundDeadline" required>
+                </div>
+            </div>
+
+            <label>Fund Status</label>
+            <select id="fundStatus">
+                <option>Active</option>
+                <option>Paused</option>
+                <option>Closed</option>
+            </select>
+
+            <div class="form-actions">
+                <button type="button" class="cancel-btn" onclick="closeForm()">Cancel</button>
+                <button type="submit" class="primary-btn" id="saveBtn">Create Fund</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<!-- TRANSACTION MANAGEMENT -->
+<section class="transactions-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>💳 Donation Transactions</h2>
+            <p>Monitor and manage donations received from village residents.</p>
+        </div>
+    </div>
+
+    <div class="transaction-stats">
+        <div class="transaction-stat">
+            <span>📊</span>
+            <p>Total Transactions</p>
+            <h2 id="adminTotalTransactions">0</h2>
+        </div>
+
+        <div class="transaction-stat">
+            <span>✅</span>
+            <p>Verified Amount</p>
+            <h2 id="adminVerifiedAmount">₹0</h2>
+        </div>
+
+        <div class="transaction-stat">
+            <span>⏳</span>
+            <p>Pending Transactions</p>
+            <h2 id="adminPendingAmount">₹0</h2>
+        </div>
+
+        <div class="transaction-stat">
+            <span>❌</span>
+            <p>Rejected Transactions</p>
+            <h2 id="adminRejectedCount">0</h2>
+        </div>
+    </div>
+
+    <div class="transaction-toolbar">
+        <input type="search" id="transactionSearch"
+            placeholder="Search resident, transaction ID or reference number...">
+
+        <select id="transactionStatusFilter">
+            <option value="all">All Transactions</option>
+            <option value="pending">Pending</option>
+            <option value="verified">Verified</option>
+            <option value="rejected">Rejected</option>
+        </select>
+    </div>
+
+    <div class="transaction-table-wrapper">
+        <table class="transaction-table">
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Resident</th>
+                    <th>Fund Name</th>
+                   <th>Amount</th>
+                   <th>Contribution Share</th>
+                    <th>Payment Method</th>
+                    <th>Date</th>
+                    <th>Reference / UTR</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="adminTransactionBody">
+                <tr>
+                    <td colspan="9" class="no-transactions">
+                        Loading transactions...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 The Village Administrator | Community Fund Administration</p>
+</footer>
+
+<script src="admincommunityfund.js"></script>
+</body>
+</html>

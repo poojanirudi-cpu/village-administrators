@@ -1,0 +1,800 @@
+
+
+
+           
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+/* =========================
+   COLORS & BASE
+========================= */
+
+:root {
+    --green: #24543c;
+    --dark-green: #173c2c;
+    --light-green: #e6efe3;
+    --cream: #fff8e9;
+    --gold: #c79a4b;
+    --terracotta: #b65c3d;
+    --text: #344338;
+    --muted: #758174;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f8f4e9;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+
+/* =========================
+   BACKGROUND DECORATIONS
+========================= */
+
+.background-decoration {
+    position: fixed;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(2px);
+    animation: float 9s ease-in-out infinite;
+}
+
+.decoration-one {
+    width: 330px;
+    height: 330px;
+    background: #dce9d7;
+    opacity: 0.55;
+    top: 120px;
+    left: -180px;
+}
+
+.decoration-two {
+    width: 400px;
+    height: 400px;
+    background: #f0dfbd;
+    opacity: 0.45;
+    right: -220px;
+    top: 550px;
+    animation-delay: 2s;
+}
+
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+/* =========================
+   COLORS & BASE
+========================= */
+
+:root {
+    --green: #24543c;
+    --dark-green: #173c2c;
+    --light-green: #e6efe3;
+    --cream: #fff8e9;
+    --gold: #c79a4b;
+    --terracotta: #b65c3d;
+    --text: #344338;
+    --muted: #758174;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f8f4e9;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+
+/* =========================
+   BACKGROUND DECORATIONS
+========================= */
+
+.background-decoration {
+    position: fixed;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(2px);
+    animation: float 9s ease-in-out infinite;
+}
+
+.decoration-one {
+    width: 330px;
+    height: 330px;
+    background: #dce9d7;
+    opacity: 0.55;
+    top: 120px;
+    left: -180px;
+}
+
+.decoration-two {
+    width: 400px;
+    height: 400px;
+    background: #f0dfbd;
+    opacity: 0.45;
+    right: -220px;
+    top: 550px;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-28px);
+    }
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.topbar {
+    min-height: 76px;
+    background: var(--dark-green);
+    color: white;
+    padding: 14px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 5px 20px #173c2c25;
+    position: relative;
+    z-index: 2;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    border: 1px solid #ffffff55;
+    color: white;
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    background: transparent;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.back-button:hover {
+    background: #ffffff20;
+    transform: translateY(-2px);
+}
+
+.back-button span:first-child {
+    font-size: 17px;
+}
+
+.header-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: right;
+}
+
+.brand-icon {
+    font-size: 25px;
+}
+
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+.page-container {
+    max-width: 1180px;
+    margin: auto;
+    padding: 45px 28px 25px;
+}
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.eyebrow,
+.section-tag {
+    color: var(--terracotta);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+}
+
+.page-heading h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-green);
+    font-size: clamp(28px, 4vw, 43px);
+    margin: 10px 0;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.heading-line {
+    width: 85px;
+    height: 4px;
+    border-radius: 5px;
+    background: var(--gold);
+    margin: 20px auto 0;
+}
+
+
+/* =========================
+   PROFILE CARD
+========================= */
+
+.profile-card {
+    display: grid;
+    grid-template-columns: 0.82fr 1.18fr;
+    gap: 42px;
+    align-items: center;
+    padding: 30px;
+    border-radius: 24px;
+    background: #fffdf7;
+    border: 1px solid #e9dfc8;
+    box-shadow: 0 14px 40px #34433812;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-card::before {
+    content: "";
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border: 1px solid #d5c39a70;
+    border-radius: 50%;
+    right: -95px;
+    top: -110px;
+    pointer-events: none;
+}
+
+.profile-photo-section {
+    text-align: center;
+}
+
+
+/* Square-edged portrait */
+
+.photo-frame {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 4 / 5;
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+.candidate-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+}
+
+.photo-caption {
+    color: var(--green);
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 17px;
+}
+
+.leaf-icon {
+    margin-right: 7px;
+}
+
+
+/* =========================
+   CANDIDATE INFORMATION
+========================= */
+
+.profile-information {
+    position: relative;
+    z-index: 1;
+}
+
+.profile-information h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-green);
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    margin: 12px 0 25px;
+}
+
+
+/* Age and candidate details */
+
+.candidate-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.meta-item {
+    flex: 1 1 auto;
+    min-width: 155px;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 5px 8px;
+    background: var(--light-green);
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.meta-item small {
+    display: inline-block;
+    color: #536b57;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.meta-item strong {
+    display: inline-block;
+    color: var(--dark-green);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* Candidate quote */
+
+.quote-box {
+    background: #f8edda;
+    border-left: 4px solid var(--terracotta);
+    border-radius: 0 13px 13px 0;
+    padding: 17px 20px;
+    margin: 25px 0 20px;
+    position: relative;
+}
+
+.quote-mark {
+    color: var(--terracotta);
+    font-family: Georgia, serif;
+    font-size: 43px;
+    line-height: 25px;
+}
+
+.quote-box p {
+    color: #76503d;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.profile-intro p {
+    color: #59685b;
+    font-size: 14px;
+    line-height: 1.85;
+    margin-bottom: 12px;
+}
+
+
+/* =========================
+   DETAIL SECTIONS
+========================= */
+
+.detail-section {
+    margin-top: 35px;
+    padding: 29px 32px;
+    background: #fffdf8;
+    border: 1px solid #e9dfc8;
+    border-radius: 19px;
+    box-shadow: 0 8px 25px #3443380b;
+    position: relative;
+}
+
+.detail-section::after {
+    content: "✦";
+    position: absolute;
+    right: 25px;
+    top: 20px;
+    color: #d8bd83;
+    font-size: 25px;
+    pointer-events: none;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-icon {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--light-green);
+    border-radius: 15px;
+    font-size: 25px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-green);
+    font-size: 25px;
+    margin-top: 4px;
+}
+
+.detail-content {
+    padding-left: 69px;
+    max-width: 950px;
+}
+
+.detail-content p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #59685b;
+    margin-bottom: 13px;
+}
+
+.detail-content p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================
+   EXPERIENCE & PRIORITY CARDS
+========================= */
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 5px 0 22px 69px;
+}
+
+.experience-item {
+    background: #f5f5e9;
+    border: 1px solid #e4e8d6;
+    border-radius: 14px;
+    padding: 20px;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.experience-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px #24543c12;
+    border-color: #c7d5bf;
+}
+
+.experience-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    background: #e3eadc;
+    border-radius: 12px;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.experience-item h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: 17px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.experience-item p {
+    color: #687568;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* Optional note style */
+
+.experience-note {
+    background: #fff8e9;
+    padding: 15px 18px;
+    border-radius: 10px;
+    border-left: 3px solid var(--gold);
+}
+
+
+/* =========================
+   CAMPAIGN POSTER
+========================= */
+
+.poster-section {
+    margin-top: 45px;
+    text-align: center;
+}
+
+.poster-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: var(--dark-green);
+    margin: 9px 0;
+}
+
+.poster-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 23px;
+}
+
+.poster-frame {
+    display: inline-block;
+    padding: 13px;
+    background: #fffdf7;
+    border: 1px solid #e3d3ad;
+    border-radius: 18px;
+    box-shadow: 0 16px 40px #34433820;
+    max-width: 700px;
+    width: 100%;
+}
+
+.campaign-poster {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 9px;
+}
+
+
+/* =========================
+   CLOSING MESSAGE
+========================= */
+
+.closing-message {
+    margin-top: 45px;
+    text-align: center;
+    padding: 35px 20px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #1c4933, #326448);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.closing-message > span {
+    font-size: 30px;
+}
+
+.closing-message h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin: 10px 0;
+}
+
+.closing-message p {
+    color: #e3eadc;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 30px 10px 15px;
+    color: #829080;
+    font-size: 12px;
+}
+
+.footer-logo {
+    color: var(--green);
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+
+/* =========================
+   SAVE MESSAGE
+========================= */
+
+.save-message {
+    text-align: center;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+
+/* Editable content style if enabled */
+
+[contenteditable="true"] {
+    outline: 2px dashed var(--gold);
+    outline-offset: 5px;
+    border-radius: 4px;
+    cursor: text;
+}
+
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 800px) {
+
+    .profile-card {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .photo-frame {
+        max-width: 300px;
+    }
+
+    .profile-information {
+        text-align: center;
+    }
+
+    .candidate-meta {
+        justify-content: center;
+    }
+
+    .meta-item {
+        justify-content: center;
+    }
+
+    .detail-content {
+        padding-left: 0;
+    }
+
+    .experience-grid {
+        margin-left: 0;
+    }
+
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+    .topbar {
+        padding: 12px 4%;
+        flex-wrap: wrap;
+    }
+
+    .header-brand {
+        order: -1;
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        font-size: 17px;
+    }
+
+    .back-button {
+        font-size: 12px;
+        padding: 9px 12px;
+    }
+
+    .page-container {
+        padding: 30px 15px 20px;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+
+    .profile-information h2 {
+        font-size: 30px;
+    }
+
+    .candidate-meta {
+        flex-direction: column;
+    }
+
+    .meta-item {
+        width: 100%;
+        min-width: 0;
+        justify-content: center;
+    }
+
+    .detail-section {
+        padding: 22px 18px;
+    }
+
+    .section-heading {
+        gap: 11px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .section-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 22px;
+    }
+
+    .experience-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .poster-heading h2 {
+        font-size: 28px;
+    }
+
+    .poster-frame {
+        padding: 8px;
+    }
+
+    .closing-message h2 {
+        font-size: 23px;
+    }
+
+}
+
+
+/* =========================
+   REDUCED MOTION ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}

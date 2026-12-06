@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Keep these 3 files in the SAME folder:
+     community-finance.html  (this file)
+     community-finance.css   (styles)
+     community-finance.js    (behaviour) -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Finance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- CSS FILE REFERENCE: this line connects community-finance.css (same folder as this file) -->
+<link rel="stylesheet" href="communitiyfinance.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div>
+      <h1 class="site-title">Community Finance</h1>
+      <p class="site-sub">The Village Administrator</p>
+    </div>
+    <div class="header-actions">
+      <a class="ghost-light" href="index.html">Home</a>
+      <button type="button" class="ghost-light" id="notifyBtn">Enable deadline alerts</button>
+      <button type="button" class="ghost-light" id="adminToggle" aria-pressed="false">Administrator mode: off</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="alerts" class="alerts" role="status" aria-live="polite"></div>
+  <section id="view-list" hidden></section>
+  <section id="view-detail" hidden></section>
+</main>
+
+<!-- Contribute dialog -->
+<dialog id="payDialog" aria-labelledby="payTitle">
+  <form id="payForm" autocomplete="off">
+    <h3 id="payTitle">Contribute</h3>
+    <p id="payDriveName" class="muted"></p>
+
+    <label class="field">
+      <span>Your name</span>
+      <input name="name" required maxlength="60">
+    </label>
+    <label class="check">
+      <input type="checkbox" name="public" checked>
+      <span>Show my name in the public record</span>
+    </label>
+
+    <fieldset class="field" id="amountSet">
+      <legend>Amount (₹)</legend>
+      <div class="chips" id="chips"></div>
+      <input name="amount" type="number" min="1" step="1" inputmode="numeric" required>
+    </fieldset>
+
+    <fieldset class="methods" id="methodSet">
+      <legend>Pay with</legend>
+      <label><input type="radio" name="method" value="gpay" checked><span>Google Pay</span></label>
+      <label><input type="radio" name="method" value="phonepe"><span>PhonePe</span></label>
+      <label><input type="radio" name="method" value="paytm"><span>Paytm</span></label>
+      <label><input type="radio" name="method" value="upi"><span>Any UPI app</span></label>
+      <label><input type="radio" name="method" value="cash"><span>Cash</span></label>
+    </fieldset>
+    <p id="methodHint" class="hint"></p>
+
+    <div id="refStep" hidden>
+      <label class="field">
+        <span>UPI reference number (12 digits)</span>
+        <input name="ref" inputmode="numeric" pattern="\d{12}" maxlength="12">
+      </label>
+      <p class="hint">Find it in your payment app under the completed transaction.</p>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="ghost" id="payCancel">Cancel</button>
+      <button type="submit" class="primary" id="paySubmit">Pay</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- New drive dialog (administrator) -->
+<dialog id="driveDialog" aria-labelledby="driveTitle">
+  <form id="driveForm" autocomplete="off">
+    <h3 id="driveTitle">New collection drive</h3>
+    <label class="field"><span>Title</span><input name="title" required maxlength="80"></label>
+    <label class="field"><span>Purpose</span><textarea name="purpose" required rows="3" maxlength="400"></textarea></label>
+    <label class="field"><span>Target (₹)</span><input name="target" type="number" min="1" required></label>
+    <label class="field"><span>Deadline</span><input name="deadline" type="date" required></label>
+    <label class="field"><span>UPI ID for this drive</span><input name="upiId" required></label>
+    <div class="dialog-actions">
+      <button type="button" class="ghost" id="driveCancel">Cancel</button>
+      <button type="submit" class="primary">Create drive</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- JS FILE REFERENCE: this line connects community-finance.js (same folder). Keep it just above </body> -->
+<script src="communityfinance.js"></script>
+</body>
+</html>

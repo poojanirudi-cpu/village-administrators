@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Village Community Calendar</title>
+    <link rel="stylesheet" href="villagecalenderstyle.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- HEADER -->
+    <header class="topbar">
+
+        <div class="page-back">
+            <a href="Userdashboard.html" class="back-btn" aria-label="Back to Dashboard">
+                &#8592;
+            </a>
+        </div>
+
+        <div class="brand">
+            <div class="logo">🏡</div>
+            <div>
+                <h1>Village Community Calendar</h1>
+                <p id="roleLabel">Viewing as Guest</p>
+            </div>
+        </div>
+
+        <div class="topbar-actions">
+            <button id="notifyBtn" class="btn ghost" type="button">
+                🔔 Enable Notifications
+            </button>
+
+            <button id="adminBtn" class="btn admin-btn" type="button">
+                🔐 Admin Login
+            </button>
+        </div>
+
+    </header>
+
+    <!-- WELCOME BANNER -->
+    <section class="welcome-banner">
+        <div class="welcome-content">
+            <span class="welcome-tag">OUR VILLAGE • OUR COMMUNITY</span>
+            <h2>Every Day Brings Us Together</h2>
+            <p>
+                Stay connected with village festivals, meetings,
+                celebrations and community activities.
+            </p>
+        </div>
+        <div class="welcome-icon">🌳</div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="layout">
+
+        <!-- CALENDAR -->
+        <section class="calendar-card">
+
+            <div class="cal-head">
+
+                <button id="prevBtn" class="nav-btn" type="button"
+                    aria-label="Previous month">‹</button>
+
+                <h2 id="monthLabel">Month</h2>
+
+                <button id="nextBtn" class="nav-btn" type="button"
+                    aria-label="Next month">›</button>
+
+                <button id="todayBtn" class="btn today-btn small"
+                    type="button">Today</button>
+
+            </div>
+
+            <div class="weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div id="calendarGrid" class="days"></div>
+
+            <div class="legend">
+                <span><i class="dot admin"></i> Community Event</span>
+                <span><i class="dot user"></i> Personal Event</span>
+            </div>
+
+        </section>
+
+        <!-- SIDEBAR -->
+        <aside class="side">
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <span class="panel-icon">📅</span>
+                    <h3 id="dayPanelTitle">Events</h3>
+                </div>
+
+                <div id="dayEvents" class="event-list"></div>
+
+                <button id="addEventBtn" class="btn primary full" type="button">
+                    + Add New Event
+                </button>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <span class="panel-icon">🌟</span>
+                    <h3>Upcoming Events</h3>
+                </div>
+
+                <div id="upcomingList" class="event-list"></div>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+    <footer class="footer">
+        <p>🏡 Village Community Calendar | Together for a Better Village</p>
+    </footer>
+
+</div>
+
+
+<!-- ADD EVENT MODAL -->
+<div id="eventModal" class="modal-backdrop hidden">
+
+    <div class="modal" role="dialog" aria-modal="true">
+
+        <h3 id="modalTitle">Add Event</h3>
+        <p class="modal-subtitle">Create a new village or personal event.</p>
+
+        <form id="eventForm">
+
+            <label>
+                Event Title
+                <input id="fTitle" type="text" maxlength="60"
+                    required placeholder="e.g. Village Clean-up Drive">
+            </label>
+
+            <div class="row">
+
+                <label>
+                    Date
+                    <input id="fDate" type="date" required>
+                </label>
+
+                <label>
+                    Time
+                    <input id="fTime" type="time">
+                </label>
+
+            </div>
+
+            <div class="row">
+
+                <label>
+                    Category
+                    <select id="fCategory">
+                        <option value="festival">🎉 Festival</option>
+                        <option value="meeting">📋 Meeting</option>
+                        <option value="sports">⚽ Sports</option>
+                        <option value="culture">🎭 Culture</option>
+                        <option value="personal" selected>👤 Personal</option>
+                        <option value="other">📌 Other</option>
+                    </select>
+                </label>
+
+                <label>
+                    Reminder
+                    <select id="fRemind">
+                        <option value="0">No reminder</option>
+                        <option value="5">5 minutes before</option>
+                        <option value="15">15 minutes before</option>
+                        <option value="30" selected>30 minutes before</option>
+                        <option value="60">1 hour before</option>
+                        <option value="120">2 hours before</option>
+                        <option value="1440">1 day before</option>
+                    </select>
+                </label>
+
+            </div>
+
+            <label>
+                Description
+                <textarea id="fDesc" rows="3" maxlength="200"
+                    placeholder="Enter event details..."></textarea>
+            </label>
+
+            <p class="hint" id="ownerNote"></p>
+
+            <div class="modal-actions">
+
+                <button type="button" class="btn ghost" id="cancelBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn primary">
+                    Save Event
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+<!-- ADMIN LOGIN MODAL -->
+<div id="adminModal" class="modal-backdrop hidden">
+
+    <div class="modal small-modal" role="dialog" aria-modal="true">
+
+        <h3>🔐 Admin Login</h3>
+
+        <p class="hint">
+            Enter the admin password to manage community events.
+        </p>
+
+        <form id="adminForm">
+
+            <label>
+                Password
+                <input id="adminPass" type="password"
+                    placeholder="Enter admin password"
+                    autocomplete="current-password" required>
+            </label>
+
+            <p class="error" id="adminError"></p>
+
+            <div class="modal-actions">
+
+                <button type="button" class="btn ghost" id="adminCancelBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn primary">
+                    Login
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+<!-- TOAST MESSAGE -->
+<div id="toastWrap" class="toast-wrap"></div>
+
+
+<script src="villagecalenderjavascript.js"></script>
+
+</body>
+</html>

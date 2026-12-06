@@ -1,0 +1,1137 @@
+/* =========================================================
+   🌿 THE VILLAGE ADMINISTRATOR
+   MODERN ANIMATED VILLAGE THEME
+   SMALL + ATTRACTIVE GLASS CARD
+========================================================= */
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #173b2c;
+    position: relative;
+    isolation: isolate;
+
+    background: linear-gradient(
+        to bottom,
+        #80d4f2 0%,
+        #d5f3f4 42%,
+        #c8e9ad 70%,
+        #77b85e 100%
+    );
+}
+
+/* =========================================================
+   ANIMATED VILLAGE BACKGROUND
+========================================================= */
+
+.village-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Sun */
+
+.sun-glow {
+    position: absolute;
+    top: 8%;
+    right: 13%;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #fff3a3;
+    box-shadow: 0 0 45px 18px #fff4b566;
+    animation: sunGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes sunGlow {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.1);
+    }
+}
+
+/* Moving clouds */
+
+.sky-cloud {
+    position: absolute;
+    width: 115px;
+    height: 32px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.9);
+    animation: cloudMove 35s linear infinite;
+}
+
+.sky-cloud span {
+    position: absolute;
+    bottom: 8px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: inherit;
+}
+
+.sky-cloud span:nth-child(1) {
+    left: 15px;
+}
+
+.sky-cloud span:nth-child(2) {
+    left: 43px;
+    bottom: 15px;
+    width: 53px;
+    height: 53px;
+}
+
+.sky-cloud span:nth-child(3) {
+    right: 7px;
+}
+
+.cloud-one {
+    top: 13%;
+    left: -150px;
+}
+
+.cloud-two {
+    top: 25%;
+    left: -250px;
+    transform: scale(0.75);
+    animation-delay: -12s;
+}
+
+.cloud-three {
+    top: 8%;
+    left: -350px;
+    transform: scale(1.15);
+    animation-delay: -22s;
+}
+
+@keyframes cloudMove {
+    from {
+        left: -180px;
+    }
+
+    to {
+        left: 110%;
+    }
+}
+
+/* Flying birds */
+
+.flying-bird {
+    position: absolute;
+    color: #294d45;
+    font-size: 38px;
+    font-weight: bold;
+    animation: birdFly 18s linear infinite;
+}
+
+.bird-one {
+    top: 20%;
+    left: -70px;
+}
+
+.bird-two {
+    top: 30%;
+    left: -150px;
+    font-size: 28px;
+    animation-delay: -5s;
+}
+
+.bird-three {
+    top: 14%;
+    left: -220px;
+    animation-delay: -10s;
+}
+
+.bird-four {
+    top: 36%;
+    left: -300px;
+    font-size: 25px;
+    animation-delay: -14s;
+}
+
+@keyframes birdFly {
+    0% {
+        transform: translateX(0) translateY(0) scale(0.8);
+    }
+
+    50% {
+        transform: translateX(55vw) translateY(-25px) scale(1);
+    }
+
+    100% {
+        transform: translateX(115vw) translateY(10px) scale(0.8);
+    }
+}
+
+/* Floating leaves */
+
+.falling-leaf {
+    position: absolute;
+    font-size: 25px;
+    animation: leafFloat 12s ease-in-out infinite;
+}
+
+.leaf-one {
+    left: 12%;
+    top: 48%;
+}
+
+.leaf-two {
+    left: 28%;
+    top: 65%;
+    animation-delay: -3s;
+}
+
+.leaf-three {
+    left: 46%;
+    top: 42%;
+    animation-delay: -6s;
+}
+
+.leaf-four {
+    left: 68%;
+    top: 57%;
+    animation-delay: -2s;
+}
+
+.leaf-five {
+    left: 82%;
+    top: 43%;
+    animation-delay: -8s;
+}
+
+.leaf-six {
+    left: 92%;
+    top: 68%;
+    animation-delay: -4s;
+}
+
+.leaf-seven {
+    left: 37%;
+    top: 78%;
+    animation-delay: -10s;
+}
+
+@keyframes leafFloat {
+    0% {
+        transform: translate(0, -35px) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translate(45px, 70px) rotate(160deg);
+    }
+
+    100% {
+        transform: translate(-30px, 160px) rotate(320deg);
+        opacity: 0;
+    }
+}
+
+/* Trees */
+
+.background-tree {
+    position: absolute;
+    bottom: 9%;
+    font-size: clamp(70px, 10vw, 145px);
+    line-height: 1;
+    transform-origin: bottom center;
+    animation: treeSway 5s ease-in-out infinite alternate;
+    filter: drop-shadow(4px 8px 5px #244d2933);
+}
+
+.tree-left {
+    left: -1%;
+    bottom: 8%;
+}
+
+.tree-left-two {
+    left: 10%;
+    bottom: 11%;
+    font-size: clamp(60px, 7vw, 105px);
+    animation-delay: -2s;
+}
+
+.tree-right {
+    right: -2%;
+    bottom: 8%;
+}
+
+.tree-right-two {
+    right: 10%;
+    bottom: 10%;
+    font-size: clamp(65px, 8vw, 115px);
+    animation-delay: -1s;
+}
+
+@keyframes treeSway {
+    from {
+        transform: rotate(-2deg);
+    }
+
+    to {
+        transform: rotate(2deg);
+    }
+}
+
+/* =========================================================
+   WATERFALL SCENE
+========================================================= */
+
+.waterfall-scene {
+    position: absolute;
+    width: clamp(145px, 22vw, 300px);
+    height: 42%;
+    min-height: 230px;
+    right: 26%;
+    bottom: 7%;
+}
+
+/* Rocky cliff */
+
+.waterfall-rock {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(
+        135deg,
+        #697e59,
+        #526d4a 45%,
+        #354f3d
+    );
+    border-radius: 48% 45% 12% 12%;
+}
+
+.rock-top {
+    top: 0;
+    height: 23%;
+    clip-path: polygon(
+        0 10%, 17% 0, 32% 13%, 48% 2%,
+        66% 12%, 84% 0, 100% 15%,
+        96% 100%, 5% 100%
+    );
+}
+
+/* Water stream */
+
+.waterfall-stream {
+    position: absolute;
+    top: 17%;
+    left: 20%;
+    width: 60%;
+    height: 65%;
+    overflow: hidden;
+    border-radius: 12% 12% 35% 35%;
+    background: linear-gradient(
+        90deg,
+        #63c9ec 0%,
+        #d2f8ff 20%,
+        #74d7f3 42%,
+        #efffff 60%,
+        #55bde7 100%
+    );
+    box-shadow: 0 0 18px #a4efff99;
+}
+
+.waterfall-stream span {
+    position: absolute;
+    top: -100%;
+    width: 7px;
+    height: 200%;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.7);
+    animation: waterFlow 1.3s linear infinite;
+}
+
+.waterfall-stream span:nth-child(1) {
+    left: 20%;
+    height: 150%;
+}
+
+.waterfall-stream span:nth-child(2) {
+    left: 50%;
+    height: 180%;
+    animation-delay: -0.5s;
+    width: 4px;
+}
+
+.waterfall-stream span:nth-child(3) {
+    left: 78%;
+    height: 170%;
+    animation-delay: -0.9s;
+    width: 5px;
+}
+
+@keyframes waterFlow {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(50%);
+    }
+}
+
+/* Bottom rocks */
+
+.rock-bottom {
+    bottom: 13%;
+    height: 20%;
+    border-radius: 45% 45% 10% 10%;
+    background: linear-gradient(135deg, #52694c, #354f3d);
+    clip-path: polygon(
+        0 35%, 20% 0, 37% 28%, 55% 5%,
+        73% 25%, 100% 0, 100% 100%, 0 100%
+    );
+}
+
+/* Water pool */
+
+.waterfall-pool {
+    position: absolute;
+    bottom: 0;
+    left: -12%;
+    width: 124%;
+    height: 18%;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse,
+        #b5f4ff 0%,
+        #49bfe2 48%,
+        #237fa8 100%
+    );
+    box-shadow: 0 0 20px #65d6ed88;
+    animation: poolRipple 3s ease-in-out infinite alternate;
+}
+
+@keyframes poolRipple {
+    from {
+        transform: scaleX(0.96);
+    }
+
+    to {
+        transform: scaleX(1.04);
+    }
+}
+
+/* Water splashes */
+
+.waterfall-splash {
+    position: absolute;
+    bottom: 12%;
+    width: 24px;
+    height: 12px;
+    border: 3px solid #e4fbff;
+    border-color: #e4fbff transparent transparent transparent;
+    border-radius: 50%;
+    animation: splash 1.5s ease-out infinite;
+}
+
+.splash-one {
+    left: 20%;
+}
+
+.splash-two {
+    right: 20%;
+    animation-delay: -0.7s;
+}
+
+@keyframes splash {
+    0% {
+        transform: translateY(10px) scale(0.5);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-15px) scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* Hills */
+
+.village-hill {
+    position: absolute;
+    left: -10%;
+    width: 120%;
+    border-radius: 50% 50% 0 0;
+}
+
+.hill-back {
+    bottom: -18%;
+    height: 43%;
+    background: linear-gradient(#8ecb72, #5b9b4e);
+}
+
+.hill-front {
+    bottom: -27%;
+    left: 25%;
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(#6fb45b, #3f803f);
+}
+
+/* Village houses */
+
+.village-homes {
+    position: absolute;
+    bottom: 3%;
+    left: 28%;
+    font-size: clamp(23px, 3vw, 42px);
+    white-space: nowrap;
+    opacity: 0.95;
+}
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 62px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 15px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(10, 67, 46, 0.97),
+        rgba(30, 112, 70, 0.94)
+    );
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+
+    box-shadow: 0 7px 25px rgba(0, 0, 0, 0.18);
+
+    z-index: 1000;
+}
+
+/* Navbar links */
+
+.navbar a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 30px;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.navbar a:hover {
+    color: #ffe68a;
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateY(-2px);
+}
+
+.navbar a.active {
+    color: #fff0a3;
+    background: rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================================
+   MAIN CARD
+========================================================= */
+
+.card {
+    width: min(610px, 90%);
+    margin: 94px auto 30px;
+    padding: 23px 25px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.96),
+        rgba(245, 251, 239, 0.91)
+    );
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.85);
+
+    box-shadow:
+        0 18px 45px rgba(27, 75, 42, 0.22),
+        0 3px 12px rgba(255, 255, 255, 0.55);
+
+    animation: cardEntrance 0.8s ease forwards;
+}
+
+/* Card glow */
+
+.card::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    top: -100px;
+    right: -60px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(110, 180, 83, 0.25),
+        rgba(110, 180, 83, 0)
+    );
+
+    animation: glowMove 7s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+/* Decorative leaf inside the card */
+
+.card::after {
+    content: "🌿";
+    position: absolute;
+    right: 18px;
+    bottom: 12px;
+    font-size: 22px;
+    opacity: 0.18;
+    transform: rotate(-20deg);
+    animation: leafSway 4s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes glowMove {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(-30px, 30px);
+    }
+}
+
+@keyframes leafSway {
+    from {
+        transform: rotate(-20deg) translateY(0);
+    }
+
+    to {
+        transform: rotate(10deg) translateY(-5px);
+    }
+}
+
+/* Card entrance */
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header {
+    text-align: center;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 2;
+}
+
+.header h1 {
+    font-size: clamp(1.65rem, 4vw, 2.2rem);
+    font-weight: 850;
+    letter-spacing: 0.3px;
+    color: #123d2b;
+
+    text-shadow: 0 2px 8px rgba(60, 110, 60, 0.12);
+
+    animation: titleFloat 4s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+/* Tagline */
+
+.header .tagline {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 6px 16px;
+    border-radius: 30px;
+
+    background: linear-gradient(135deg, #edf8e6, #dcefcf);
+
+    color: #39704c;
+    font-size: 0.82rem;
+    font-weight: 650;
+    border: 1px solid #d1e7c4;
+
+    box-shadow: 0 4px 12px rgba(55, 105, 55, 0.07);
+}
+
+/* =========================================================
+   SIGNUP / LOGIN
+========================================================= */
+
+.auth-central {
+    text-align: center;
+    margin: 14px 0;
+}
+
+.auth-central .signup-login {
+    display: inline-block;
+    padding: 7px 20px;
+    border-radius: 35px;
+
+    font-size: clamp(1.15rem, 3vw, 1.55rem);
+    font-weight: 800;
+    color: #174c35;
+
+    background: linear-gradient(135deg, #f1f9eb, #dcefd1);
+
+    border: 1px solid #c8e0bb;
+    box-shadow: 0 6px 15px rgba(48, 100, 52, 0.09);
+
+    transition: all 0.25s ease;
+}
+
+.auth-central .signup-login:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(48, 100, 52, 0.15);
+}
+
+.auth-central .signup-login span {
+    color: #67a653;
+    margin: 0 3px;
+}
+
+/* =========================================================
+   NAVIGATION BUTTONS
+========================================================= */
+
+.nav-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin: 15px 0 18px;
+}
+
+.nav-buttons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 17px;
+    border-radius: 35px;
+    text-decoration: none;
+    color: white;
+    font-size: 0.84rem;
+    font-weight: 700;
+
+    background: linear-gradient(135deg, #24784f, #55a45d);
+
+    box-shadow: 0 5px 13px rgba(36, 115, 79, 0.2);
+
+    transition: all 0.25s ease;
+}
+
+.nav-buttons a:hover {
+    transform: translateY(-3px);
+
+    background: linear-gradient(135deg, #1d6844, #47954f);
+
+    box-shadow: 0 9px 20px rgba(36, 115, 79, 0.28);
+}
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+.partition {
+    border: none;
+    height: 2px;
+    margin: 18px 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #72a967,
+        #b5cf72,
+        #72a967,
+        transparent
+    );
+}
+
+/* =========================================================
+   SECTION HEADINGS
+========================================================= */
+
+.about-section h2,
+.howto-section h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #174c35;
+    margin-bottom: 7px;
+}
+
+.about-section h2::before,
+.howto-section h2::before {
+    content: "🌿";
+    margin-right: 6px;
+    display: inline-block;
+    animation: leafRotate 3s ease-in-out infinite;
+}
+
+@keyframes leafRotate {
+    0%, 100% {
+        transform: rotate(0);
+    }
+
+    50% {
+        transform: rotate(10deg);
+    }
+}
+
+/* About underline */
+
+.about-section hr {
+    border: none;
+    height: 3px;
+    width: 48px;
+    border-radius: 10px;
+    margin-bottom: 11px;
+
+    background: linear-gradient(90deg, #398b58, #a8ca65);
+}
+
+/* =========================================================
+   ABOUT CONTENT
+========================================================= */
+
+.about-section p {
+    padding: 13px 15px;
+    border-radius: 13px;
+
+    background: linear-gradient(135deg, #f1f9ec, #e7f3df);
+
+    border-left: 4px solid #4b9659;
+    color: #28533d;
+    line-height: 1.55;
+    font-size: 0.86rem;
+
+    box-shadow: 0 5px 15px rgba(40, 90, 50, 0.06);
+
+    transition: all 0.25s ease;
+}
+
+.about-section p:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(40, 90, 50, 0.1);
+}
+
+/* =========================================================
+   HOW TO USE
+========================================================= */
+
+.howto-section {
+    animation: sectionAnimation 1s ease;
+}
+
+@keyframes sectionAnimation {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Step list */
+
+.step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 13px;
+}
+
+/* Step item */
+
+.step-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 11px;
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.76);
+
+    border: 1px solid rgba(75, 140, 80, 0.12);
+
+    box-shadow: 0 4px 12px rgba(40, 80, 45, 0.045);
+
+    transition: all 0.25s ease;
+}
+
+.step-item:hover {
+    transform: translateX(4px);
+    background: rgba(255, 255, 255, 0.96);
+    border-color: rgba(75, 140, 80, 0.2);
+    box-shadow: 0 8px 18px rgba(40, 90, 50, 0.09);
+}
+
+/* Step badge */
+
+.step-badge {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    font-size: 0.82rem;
+    font-weight: 800;
+
+    background: linear-gradient(135deg, #26734d, #68a957);
+
+    box-shadow: 0 4px 10px rgba(40, 110, 65, 0.2);
+
+    transition: all 0.25s ease;
+}
+
+.step-item:hover .step-badge {
+    transform: rotate(8deg) scale(1.06);
+}
+
+/* Step content */
+
+.step-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.step-content .step-title {
+    color: #174c35;
+    font-size: 0.91rem;
+    font-weight: 800;
+    margin-bottom: 2px;
+}
+
+.step-content .step-desc {
+    color: #456b56;
+    font-size: 0.81rem;
+    line-height: 1.4;
+}
+
+.step-content .step-desc strong {
+    color: #246641;
+}
+
+/* Step image slot */
+
+.step-img-slot {
+    min-width: 92px;
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 10px;
+    color: #39704c;
+
+    background: linear-gradient(135deg, #eef8e9, #e0efd9);
+
+    border: 1px dashed #86b47b;
+
+    transition: all 0.25s ease;
+}
+
+.step-img-slot:hover {
+    transform: scale(1.04);
+    background: #dcefd5;
+}
+
+.step-img-slot i {
+    color: #4d9859;
+    font-size: 0.85rem;
+}
+
+.step-img-slot span {
+    padding: 2px 5px;
+    border-radius: 12px;
+    background: white;
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: #467154;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.card > div:last-child {
+    color: #63816b !important;
+    border-top: 1px solid rgba(70, 130, 80, 0.15) !important;
+    margin-top: 18px !important;
+    padding-top: 9px !important;
+    text-align: center !important;
+    font-size: 0.74rem;
+}
+
+/* =========================================================
+   TABLET AND MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+    .navbar {
+        min-height: 56px;
+        gap: 2px;
+        padding: 6px 4px;
+    }
+
+    .navbar a {
+        font-size: 10.5px;
+        padding: 6px 8px;
+    }
+
+    .card {
+        width: 91%;
+        margin: 76px auto 25px;
+        padding: 19px 16px;
+        border-radius: 19px;
+    }
+
+    .header h1 {
+        font-size: 1.55rem;
+    }
+
+    .header .tagline {
+        font-size: 0.7rem;
+        padding: 5px 11px;
+    }
+
+    .auth-central .signup-login {
+        font-size: 1.12rem;
+        padding: 6px 15px;
+    }
+
+    .nav-buttons {
+        gap: 7px;
+    }
+
+    .nav-buttons a {
+        padding: 7px 12px;
+        font-size: 0.78rem;
+    }
+
+    .step-item {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .step-content {
+        min-width: calc(100% - 50px);
+    }
+
+    .step-img-slot {
+        width: 100%;
+    }
+}
+
+/* Waterfall on smaller screens */
+
+@media (max-width: 600px) {
+    .waterfall-scene {
+        right: 24%;
+        width: 145px;
+        height: 30%;
+        bottom: 9%;
+    }
+
+    .background-tree {
+        font-size: 70px;
+    }
+
+    .tree-left-two,
+    .tree-right-two {
+        font-size: 48px;
+    }
+
+    .village-homes {
+        left: 15%;
+        font-size: 23px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .village-background *,
+    .village-background *::before,
+    .village-background *::after,
+    .card,
+    .header h1,
+    .card::before,
+    .card::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

@@ -1,0 +1,329 @@
+css code for village calender
+/* =========================================================
+   Village Community Calendar — style.css
+   ========================================================= */
+
+:root{
+  --bg:        #eef4ee;
+  --surface:   #ffffff;
+  --ink:       #1c2b21;
+  --muted:     #6b7d70;
+  --line:      #e0e9e0;
+  --brand:     #2e7d52;
+  --brand-dk:  #22603e;
+  --user:      #7c5cbf;
+  --danger:    #c0392b;
+  --radius:    14px;
+  --shadow:    0 6px 22px rgba(20,50,30,.08);
+}
+
+*{ box-sizing:border-box; }
+
+html,body{
+  margin:0;
+  padding:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size:15px;
+  line-height:1.45;
+}
+
+button{ font-family:inherit; font-size:inherit; cursor:pointer; }
+input,select,textarea{ font-family:inherit; font-size:inherit; color:inherit; }
+
+.hidden{ display:none !important; }
+
+/* ================= LAYOUT ================= */
+.app{ max-width:1220px; margin:0 auto; padding:18px; }
+
+.topbar{
+  display:flex; flex-wrap:wrap; gap:14px;
+  align-items:center; justify-content:space-between;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:14px 18px;
+  box-shadow:var(--shadow);
+  margin-bottom:18px;
+}
+
+.brand{ display:flex; align-items:center; gap:14px; }
+.logo{
+  width:46px; height:46px; flex:0 0 46px;
+  display:grid; place-items:center;
+  background:linear-gradient(140deg,#dff0e3,#bfe3cb);
+  border-radius:13px;
+  font-size:23px;
+}
+.brand h1{ margin:0; font-size:19px; letter-spacing:-.2px; }
+.brand p{ margin:2px 0 0; font-size:13px; color:var(--muted); }
+
+.topbar-actions{ display:flex; gap:10px; flex-wrap:wrap; }
+
+.layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 340px;
+  gap:18px;
+  align-items:start;
+}
+
+/* ================= BUTTONS ================= */
+.btn{
+  border:1px solid transparent;
+  border-radius:10px;
+  padding:9px 15px;
+  font-weight:600;
+  transition:.18s ease;
+  white-space:nowrap;
+}
+.btn.primary{ background:var(--brand); color:#fff; }
+.btn.primary:hover{ background:var(--brand-dk); }
+.btn.ghost{
+  background:#f6faf6; color:var(--ink); border-color:var(--line);
+}
+.btn.ghost:hover{ background:#e9f3ec; }
+.btn.small{ padding:6px 11px; font-size:13px; }
+.btn.full{ width:100%; margin-top:12px; }
+.btn.danger{ background:#fdf0ee; color:var(--danger); border-color:#f3d5d0; }
+
+/* ================= CALENDAR CARD ================= */
+.calendar-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:16px 16px 12px;
+}
+
+.cal-head{
+  display:flex; align-items:center; gap:10px;
+  margin-bottom:12px;
+}
+.cal-head h2{
+  margin:0; font-size:18px; min-width:180px; text-align:center;
+  letter-spacing:-.2px;
+}
+.nav-btn{
+  width:36px; height:36px; border-radius:10px;
+  border:1px solid var(--line); background:#f6faf6;
+  font-size:20px; line-height:1; color:var(--brand-dk);
+  display:grid; place-items:center;
+}
+.nav-btn:hover{ background:#e9f3ec; }
+.cal-head #todayBtn{ margin-left:auto; }
+
+.weekdays{
+  display:grid; grid-template-columns:repeat(7,1fr);
+  gap:6px; margin-bottom:6px;
+}
+.weekdays div{
+  text-align:center; font-size:12px; font-weight:700;
+  color:var(--muted); text-transform:uppercase; letter-spacing:.6px;
+  padding:4px 0;
+}
+
+.days{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:6px;
+}
+
+.day{
+  position:relative;
+  min-height:94px;
+  background:#fbfdfb;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:6px 6px 5px;
+  display:flex; flex-direction:column; gap:3px;
+  cursor:pointer;
+  transition:.15s ease;
+  overflow:hidden;
+}
+.day:hover{ background:#f2f9f4; border-color:#c9e2d2; }
+.day.other-month{ background:#f7f9f7; opacity:.5; cursor:default; }
+.day.other-month:hover{ background:#f7f9f7; border-color:var(--line); }
+.day.today{ border-color:var(--brand); box-shadow:inset 0 0 0 1px var(--brand); }
+.day.selected{ background:#e6f4ea; border-color:var(--brand); }
+
+.day-num{
+  font-size:13px; font-weight:700; color:#33463a;
+  align-self:flex-start; line-height:1.1;
+}
+.day.today .day-num{
+  background:var(--brand); color:#fff;
+  border-radius:50%; width:22px; height:22px;
+  display:grid; place-items:center; font-size:12px;
+}
+
+.chips{ display:flex; flex-direction:column; gap:3px; overflow:hidden; }
+
+.chip{
+  font-size:10.5px; font-weight:600;
+  padding:2px 5px; border-radius:6px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-left:3px solid transparent;
+}
+.chip.admin{ background:#e2f1e7; color:#1f5c3b; border-left-color:var(--brand); }
+.chip.user{ background:#eee8fb; color:#4d3593; border-left-color:var(--user); }
+.chip.more{ background:#eef1ee; color:var(--muted); border-left-color:#c6d2c8; }
+
+/* ================= LEGEND ================= */
+.legend{
+  display:flex; flex-wrap:wrap; gap:18px;
+  margin-top:12px; padding-top:11px;
+  border-top:1px dashed var(--line);
+  font-size:12.5px; color:var(--muted);
+}
+.legend span{ display:flex; align-items:center; gap:7px; }
+.dot{ width:11px; height:11px; border-radius:50%; display:inline-block; }
+.dot.admin{ background:var(--brand); }
+.dot.user{ background:var(--user); }
+
+/* ================= SIDEBAR ================= */
+.side{ display:flex; flex-direction:column; gap:18px; }
+
+.panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:15px 16px 16px;
+}
+.panel h3{
+  margin:0 0 12px; font-size:15px; letter-spacing:-.1px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+
+.event-list{ display:flex; flex-direction:column; gap:9px; max-height:330px; overflow-y:auto; }
+
+.empty{
+  font-size:13px; color:var(--muted);
+  padding:12px; text-align:center;
+  background:#f7faf7; border:1px dashed var(--line); border-radius:10px;
+}
+
+.event-item{
+  display:flex; gap:9px; align-items:flex-start;
+  padding:9px 10px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  border-left-width:4px;
+  background:#fbfdfb;
+}
+.event-item.admin{ border-left-color:var(--brand); }
+.event-item.user{ border-left-color:var(--user); }
+
+.ev-main{ flex:1; min-width:0; }
+.ev-title{
+  font-size:13.5px; font-weight:700; word-break:break-word;
+}
+.ev-meta{ font-size:11.5px; color:var(--muted); margin-top:2px; }
+.ev-desc{ font-size:12px; color:#4a5b4f; margin-top:4px; word-break:break-word; }
+
+.ev-actions{ display:flex; gap:4px; flex-shrink:0; }
+.ev-actions button{
+  border:1px solid var(--line); background:#fff;
+  border-radius:7px; width:27px; height:27px;
+  font-size:12px; line-height:1; display:grid; place-items:center;
+  padding:0;
+}
+.ev-actions button:hover{ background:#eef6f0; }
+.ev-actions button.del:hover{ background:#fdeeec; }
+
+.lock{
+  font-size:10.5px; color:var(--muted);
+  background:#f1f5f1; border-radius:6px;
+  padding:3px 6px; white-space:nowrap; align-self:center;
+}
+
+/* ================= MODALS ================= */
+.modal-backdrop{
+  position:fixed; inset:0; z-index:50;
+  background:rgba(18,32,24,.45);
+  backdrop-filter:blur(2px);
+  display:grid; place-items:center;
+  padding:18px;
+}
+.modal{
+  background:var(--surface);
+  border-radius:16px;
+  width:100%; max-width:520px;
+  padding:22px;
+  box-shadow:0 20px 50px rgba(10,30,18,.28);
+  max-height:92vh; overflow-y:auto;
+  animation:pop .16s ease;
+}
+.modal.small-modal{ max-width:380px; }
+@keyframes pop{ from{ transform:translateY(8px) scale(.98); opacity:0; } }
+
+.modal h3{ margin:0 0 4px; font-size:18px; }
+
+.modal form{ display:flex; flex-direction:column; gap:13px; margin-top:14px; }
+.modal label{
+  display:flex; flex-direction:column; gap:5px;
+  font-size:12.5px; font-weight:700; color:#41544a;
+  flex:1;
+}
+.modal input, .modal select, .modal textarea{
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:9px 11px;
+  background:#fbfdfb;
+  font-weight:400;
+  outline:none;
+  transition:.15s;
+  width:100%;
+}
+.modal input:focus, .modal select:focus, .modal textarea:focus{
+  border-color:var(--brand);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(46,125,82,.13);
+}
+.modal textarea{ resize:vertical; min-height:66px; }
+
+.row{ display:flex; gap:12px; flex-wrap:wrap; }
+
+.hint{ font-size:12px; color:var(--muted); margin:0; line-height:1.4; }
+.error{ font-size:12.5px; color:var(--danger); margin:0; min-height:16px; }
+
+.modal-actions{
+  display:flex; justify-content:flex-end; gap:9px;
+  margin-top:6px;
+}
+
+/* ================= TOASTS ================= */
+.toast-wrap{
+  position:fixed; right:16px; bottom:16px; z-index:80;
+  display:flex; flex-direction:column; gap:9px;
+  max-width:330px;
+}
+.toast{
+  background:#1f3a2b; color:#eaf5ee;
+  border-radius:11px;
+  padding:11px 14px;
+  font-size:13px;
+  box-shadow:0 10px 26px rgba(10,30,18,.3);
+  animation:slide .2s ease;
+  word-break:break-word;
+}
+.toast.error{ background:#7d2620; }
+.toast.success{ background:#1f5c3b; }
+@keyframes slide{ from{ transform:translateX(20px); opacity:0; } }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 940px){
+  .layout{ grid-template-columns:1fr; }
+  .side{ order:2; }
+}
+@media (max-width: 620px){
+  .app{ padding:10px; }
+  .brand h1{ font-size:16px; }
+  .day{ min-height:74px; padding:4px; }
+  .chip{ font-size:9.5px; }
+  .cal-head h2{ font-size:15px; min-width:0; }
+  .topbar-actions{ width:100%; }
+  .topbar-actions .btn{ flex:1; }
+  .weekdays div{ font-size:10px; letter-spacing:0; }
+}

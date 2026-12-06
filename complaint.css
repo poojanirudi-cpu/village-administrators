@@ -1,0 +1,714 @@
+
+/* ============================================
+   VILLAGE ADMINISTRATOR
+   PREMIUM COMPLAINT FORM DESIGN
+============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+
+/* RESET */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --forest: #183f2b;
+    --deep-green: #24563a;
+    --leaf: #477b50;
+    --sage: #91ae83;
+    --gold: #c8a75e;
+    --cream: #f7f7ef;
+    --light-green: #edf4e9;
+    --border: #dce7d7;
+    --text: #28382c;
+    --muted: #778579;
+}
+
+
+/* ============================================
+   BODY
+============================================ */
+
+body {
+    font-family: 'DM Sans', sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 5% 10%,
+            rgba(154, 184, 130, 0.15),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 95% 75%,
+            rgba(200, 167, 94, 0.10),
+            transparent 28%
+        ),
+        var(--cream);
+
+    color: var(--text);
+    line-height: 1.6;
+}
+
+
+/* ============================================
+   HEADER
+============================================ */
+
+.top-bar {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 78px;
+
+    padding: 16px 24px;
+
+    background: linear-gradient(
+        115deg,
+        #153b28,
+        #285d3d,
+        #356b46
+    );
+
+    border-bottom: 3px solid var(--gold);
+
+    box-shadow: 0 4px 18px rgba(24, 63, 43, 0.16);
+}
+
+
+/* BACK BUTTON */
+
+.back-btn {
+    position: absolute;
+
+    left: 25px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #ffffff;
+
+    background: transparent;
+    border: none;
+
+    text-decoration: none;
+
+    font-size: 30px;
+    font-weight: 800;
+
+    padding: 5px 10px;
+
+    transition: 0.3s ease;
+}
+
+.back-btn:hover {
+    color: #e8d39d;
+    transform: translate(-5px, -50%);
+}
+
+
+/* HEADING */
+
+.page-title {
+    font-family: 'Playfair Display', serif;
+
+    font-size: 27px;
+    font-weight: 700;
+
+    letter-spacing: 0.6px;
+
+    color: #ffffff;
+
+    text-align: center;
+}
+
+
+/* ============================================
+   MAIN CONTAINER
+============================================ */
+
+.container {
+    width: 100%;
+    max-width: 880px;
+
+    margin: 42px auto 65px;
+
+    padding: 0 20px;
+}
+
+
+/* ============================================
+   SECTION HEADING
+============================================ */
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+
+    font-size: 27px;
+
+    color: var(--forest);
+
+    margin-bottom: 5px;
+}
+
+.section-description {
+    color: var(--muted);
+
+    font-size: 14px;
+
+    margin-bottom: 22px;
+}
+
+
+/* ============================================
+   COMPLAINT FORM CARD
+============================================ */
+
+#complaintForm {
+
+    width: 100%;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    border: 1px solid var(--border);
+
+    border-top: 4px solid var(--leaf);
+
+    border-radius: 14px;
+
+    padding: 35px 38px;
+
+    box-shadow:
+        0 12px 35px rgba(32, 72, 42, 0.07),
+        0 3px 8px rgba(32, 72, 42, 0.04);
+
+    transition: box-shadow 0.3s ease;
+}
+
+#complaintForm:hover {
+    box-shadow:
+        0 15px 40px rgba(32, 72, 42, 0.10);
+}
+
+
+/* ============================================
+   FORM GROUP
+============================================ */
+
+.form-group {
+
+    display: grid;
+
+    grid-template-columns: 200px 1fr;
+
+    align-items: center;
+
+    column-gap: 22px;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid #edf1e9;
+}
+
+
+/* LABELS */
+
+.form-group label {
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    color: #315a3b;
+
+    letter-spacing: 0.1px;
+}
+
+
+/* DESCRIPTION */
+
+.description-group {
+    align-items: start;
+}
+
+.description-group label {
+    padding-top: 12px;
+}
+
+
+/* ============================================
+   INPUT FIELDS
+============================================ */
+
+.form-group input[type="text"],
+.form-group input[type="date"],
+.form-group input[type="tel"],
+.form-group select,
+.form-group textarea,
+.form-group input[type="file"] {
+
+    width: 100%;
+
+    padding: 12px 14px;
+
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: 13.5px;
+
+    color: var(--text);
+
+    background: #f8faf6;
+
+    border: 1px solid #d9e3d4;
+
+    border-radius: 7px;
+
+    outline: none;
+
+    transition: all 0.25s ease;
+}
+
+
+/* INPUT HOVER */
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+    border-color: #a1bc96;
+}
+
+
+/* INPUT FOCUS */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+
+    border-color: var(--leaf);
+
+    background: #ffffff;
+
+    box-shadow:
+        0 0 0 4px rgba(71, 123, 80, 0.11);
+}
+
+
+/* PLACEHOLDER */
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #a1ada0;
+}
+
+
+/* TEXTAREA */
+
+.form-group textarea {
+
+    resize: vertical;
+
+    min-height: 125px;
+}
+
+
+/* FILE INPUT */
+
+.form-group input[type="file"] {
+    padding: 10px;
+    cursor: pointer;
+}
+
+
+/* ============================================
+   OTHER COMPLAINT TYPE
+============================================ */
+
+#otherTypeGroup {
+
+    background: #f0f6ec;
+
+    border: 1px solid #dce9d5;
+
+    border-radius: 8px;
+
+    padding: 14px 12px;
+
+    margin: 8px 0;
+}
+
+
+/* ============================================
+   HINT / ERROR
+============================================ */
+
+.hint {
+
+    display: block;
+
+    margin-top: 7px;
+
+    font-size: 12px;
+
+    color: var(--muted);
+}
+
+.error-text {
+
+    display: block;
+
+    margin-top: 6px;
+
+    font-size: 12px;
+
+    color: #c0392b;
+
+    min-height: 14px;
+}
+
+
+/* ============================================
+   SUBMIT BUTTON
+============================================ */
+
+.submit-group {
+
+    display: block;
+
+    text-align: center;
+
+    margin-top: 27px;
+
+    padding-top: 10px;
+
+    border-bottom: none;
+}
+
+
+.submit-btn {
+
+    position: relative;
+
+    background: linear-gradient(
+        120deg,
+        #285c3b,
+        #183f2b
+    );
+
+    color: #ffffff;
+
+    border: 1px solid #315e3d;
+
+    padding: 14px 40px;
+
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 13px rgba(24, 63, 43, 0.20);
+
+    transition: all 0.3s ease;
+}
+
+
+.submit-btn:hover {
+
+    background: linear-gradient(
+        120deg,
+        #39764b,
+        #245438
+    );
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 9px 20px rgba(24, 63, 43, 0.24);
+}
+
+
+.submit-btn:active {
+    transform: translateY(-1px);
+}
+
+
+/* ============================================
+   SUCCESS MESSAGE
+============================================ */
+
+.success-message {
+
+    display: none;
+
+    margin-top: 20px;
+
+    text-align: center;
+
+    color: #28643a;
+
+    background: #edf7e9;
+
+    border: 1px solid #c6dfba;
+
+    border-radius: 8px;
+
+    padding: 13px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+.success-message.show {
+    display: block;
+}
+
+
+/* ============================================
+   COMPLAINT RECORDS CARD
+============================================ */
+
+.records-section {
+
+    margin-top: 42px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+
+    border-top: 4px solid var(--gold);
+
+    border-radius: 14px;
+
+    padding: 28px 30px;
+
+    box-shadow:
+        0 12px 35px rgba(32, 72, 42, 0.07);
+}
+
+
+/* RECORDS HEADING */
+
+.records-section h2 {
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 23px;
+
+    color: var(--forest);
+
+    margin-bottom: 12px;
+
+    padding-bottom: 10px;
+
+    border-bottom: 2px solid #d5e4cc;
+
+    display: inline-block;
+}
+
+
+/* ============================================
+   TABLE
+============================================ */
+
+.table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    border-radius: 8px;
+}
+
+
+#recordsTable {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    border: 1px solid #dce6d7;
+
+    font-size: 13px;
+}
+
+
+#recordsTable th,
+#recordsTable td {
+
+    border: 1px solid #e0e9dc;
+
+    padding: 12px 13px;
+
+    text-align: left;
+
+    vertical-align: middle;
+}
+
+
+/* TABLE HEADER */
+
+#recordsTable th {
+
+    background: linear-gradient(
+        110deg,
+        #204c32,
+        #36734a
+    );
+
+    color: #ffffff;
+
+    font-weight: 700;
+
+    letter-spacing: 0.2px;
+
+    white-space: nowrap;
+}
+
+
+/* ALTERNATE ROWS */
+
+#recordsTable tbody tr:nth-child(even) {
+    background: #f1f6ed;
+}
+
+#recordsTable tbody tr:nth-child(odd) {
+    background: #ffffff;
+}
+
+
+/* TABLE HOVER */
+
+#recordsTable tbody tr {
+    transition: background 0.25s ease;
+}
+
+#recordsTable tbody tr:hover {
+    background: #e4efdf;
+}
+
+
+/* STATUS */
+
+.status-pending {
+
+    color: #a66d12;
+
+    font-weight: 700;
+}
+
+.status-not-pending {
+
+    color: #287a42;
+
+    font-weight: 700;
+}
+
+
+/* ============================================
+   DELETE BUTTON
+============================================ */
+
+.delete-btn {
+
+    background: transparent;
+
+    border: none;
+
+    color: #d64c4c;
+
+    font-size: 21px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    padding: 5px 10px;
+
+    transition: all 0.25s ease;
+}
+
+.delete-btn:hover {
+
+    color: #a51f2b;
+
+    transform: scale(1.2);
+}
+
+
+#recordsTable td:last-child,
+#recordsTable th:last-child {
+
+    text-align: center;
+
+    white-space: nowrap;
+}
+
+
+/* ============================================
+   RESPONSIVE DESIGN
+============================================ */
+
+@media (max-width: 560px) {
+
+    .top-bar {
+        min-height: 65px;
+        padding: 14px 12px;
+    }
+
+    .back-btn {
+        left: 5px;
+        font-size: 24px;
+    }
+
+    .page-title {
+        font-size: 21px;
+    }
+
+    .container {
+        padding: 0 12px;
+        margin-top: 28px;
+    }
+
+    .section-title {
+        font-size: 23px;
+    }
+
+    #complaintForm {
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .form-group {
+        grid-template-columns: 1fr;
+        row-gap: 9px;
+    }
+
+    .description-group label {
+        padding-top: 0;
+    }
+
+    .records-section {
+        padding: 20px 15px;
+        border-radius: 10px;
+    }
+
+    .records-section h2 {
+        font-size: 21px;
+    }
+
+}

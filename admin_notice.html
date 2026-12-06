@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Public Notice | Village Administrator</title>
+<link rel="stylesheet" href="admin_notice.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🌿 Village Administrator</div>
+    <nav>
+        <a href="admin_dashboard.html">Dashboard</a>
+        <a href="#" class="active">Public Notice</a>
+        <a href="index.html">Logout</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <p class="tag">VILLAGE COMMUNITY PORTAL</p>
+        <h1>Public Notice Board</h1>
+        <p>Share important announcements and updates
+        with your village community.</p>
+    </div>
+    <div class="hero-icon">📢</div>
+</section>
+
+<main class="container">
+
+    <div class="section-heading">
+        <div>
+            <h2>Manage Public Notices</h2>
+            <p>Create and publish announcements for residents.</p>
+        </div>
+        <span class="admin-label">👤 Administrator</span>
+    </div>
+
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <span>📋</span>
+            <h3 id="totalNotices">0</h3>
+            <p>Total Notices</p>
+        </div>
+        <div class="stat-card">
+            <span>⭐</span>
+            <h3 id="importantNotices">0</h3>
+            <p>Important Notices</p>
+        </div>
+    </div>
+
+    <div class="notice-layout">
+
+        <!-- ADD NOTICE FORM -->
+        <div class="form-card">
+            <h2>✍️ Create New Notice</h2>
+            <p class="subtitle">Enter announcement details below.</p>
+
+            <form id="noticeForm">
+
+                <label>Notice Title</label>
+                <input type="text" id="title"
+                placeholder="Enter notice title" required>
+
+                <label>Notice Category</label>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option>General Announcement</option>
+                    <option>Village Meeting</option>
+                    <option>Water Supply</option>
+                    <option>Electricity</option>
+                    <option>Health & Safety</option>
+                    <option>Government Schemes</option>
+                    <option>Events</option>
+                </select>
+
+                <label>Publish Date</label>
+                <input type="date" id="date" required>
+
+                <label>Notice Description</label>
+                <textarea id="description"
+                placeholder="Write your public notice here..."
+                rows="5" required></textarea>
+
+                <label class="important-check">
+                    <input type="checkbox" id="important">
+                    Mark as Important Notice
+                </label>
+
+                <button type="submit" class="publish-btn">
+                    📢 Publish Notice
+                </button>
+
+            </form>
+        </div>
+
+        <!-- NOTICE DISPLAY -->
+        <div class="display-section">
+            <div class="display-heading">
+                <div>
+                    <h2>Published Notices</h2>
+                    <p>Latest village announcements</p>
+                </div>
+                <span class="live">● LIVE BOARD</span>
+            </div>
+
+            <div id="noticeList" class="notice-list">
+                <div class="empty">
+                    <span>📭</span>
+                    <h3>No Notices Yet</h3>
+                    <p>Published notices will appear here.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    © 2026 The Village Administrator | Serving Our Community 🌱
+</footer>
+
+<script src="admin_notice.js"></script>
+</body>
+</html>

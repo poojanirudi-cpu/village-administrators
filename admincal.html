@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Calendar</title>
+    <link rel="stylesheet" href="admincal.css">
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <span class="bubble bubble1"></span>
+        <span class="bubble bubble2"></span>
+        <span class="bubble bubble3"></span>
+        <span class="bubble bubble4"></span>
+        <span class="bubble bubble5"></span>
+        <span class="bubble bubble6"></span>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="topbar">
+
+        <div class="brand">
+            <h1>Admin Calendar</h1>
+            <p>Village Administration Portal</p>
+        </div>
+
+        <div class="nav-right">
+
+            <!-- Home Button -->
+            <a href="admin.html" class="home-btn">
+                <span>⌂</span> Home
+            </a>
+
+            <div class="admin-info">
+                <span class="admin-icon">A</span>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Village Official</small>
+                </div>
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <section class="welcome-section">
+            <div>
+                <h2>Village Events Calendar</h2>
+                <p>Plan, manage and keep track of important village events.</p>
+            </div>
+
+            <button id="notificationBtn" class="notification-btn">
+                🔔 Enable Notifications
+            </button>
+        </section>
+
+        <section class="dashboard">
+
+            <!-- Calendar Section -->
+            <div class="calendar-card">
+
+                <div class="calendar-header">
+                    <div>
+                        <h2 id="monthYear"></h2>
+                        <p>Manage your village schedule</p>
+                    </div>
+
+                    <div class="calendar-navigation">
+                        <button id="prevMonth">❮</button>
+                        <button id="todayBtn">Today</button>
+                        <button id="nextMonth">❯</button>
+                    </div>
+                </div>
+
+                <div class="weekdays">
+                    <div>Sun</div>
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+                </div>
+
+                <div id="calendarDays" class="calendar-days"></div>
+
+                <div class="calendar-legend">
+                    <span><i class="dot event-dot"></i> Event scheduled</span>
+                    <span><i class="dot today-dot"></i> Today</span>
+                    <span><i class="dot selected-dot"></i> Selected date</span>
+                </div>
+
+            </div>
+
+            <!-- Right Side Panel -->
+            <aside class="side-panel">
+
+                <!-- Add Event -->
+                <div class="event-card">
+
+                    <h3 id="formHeading">Add New Event</h3>
+                    <p class="card-subtitle">Schedule a village activity</p>
+
+                    <form id="eventForm">
+
+                        <label for="eventTitle">Event Title</label>
+                        <input type="text" id="eventTitle"
+                            placeholder="Enter event name" required>
+
+                        <label for="eventDate">Event Date</label>
+                        <input type="date" id="eventDate" required>
+
+                        <label for="eventTime">Event Time</label>
+                        <input type="time" id="eventTime" required>
+
+                        <label for="eventCategory">Event Category</label>
+                        <select id="eventCategory" required>
+                            <option value="Meeting">Village Meeting</option>
+                            <option value="Festival">Festival</option>
+                            <option value="Health">Health Camp</option>
+                            <option value="Government">Government Programme</option>
+                            <option value="Education">Education</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <label for="eventDescription">Description</label>
+                        <textarea id="eventDescription"
+                            placeholder="Enter event details..."
+                            rows="3"></textarea>
+
+                        <div class="form-buttons">
+                            <button type="submit" id="saveBtn" class="save-btn">
+                                + Add Event
+                            </button>
+
+                            <button type="button" id="cancelEditBtn"
+                                class="cancel-btn" hidden>
+                                Cancel
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <!-- Upcoming Events -->
+                <div class="upcoming-card">
+
+                    <div class="upcoming-header">
+                        <div>
+                            <h3>Upcoming Events</h3>
+                            <p class="card-subtitle">What's happening next?</p>
+                        </div>
+
+                        <span id="eventCount" class="event-count">0</span>
+                    </div>
+
+                    <div id="upcomingEvents" class="upcoming-events">
+                        <p class="empty-message">No upcoming events.</p>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+        <footer>
+            <p>Admin Calendar | Smart Village Administration Portal</p>
+        </footer>
+
+    </main>
+
+    <script src="cal.js"></script>
+
+</body>
+</html>

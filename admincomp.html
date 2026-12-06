@@ -1,0 +1,248 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Records</title>
+    <link rel="stylesheet" href="admincompla.css">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Navigation -->
+    <header class="topbar">
+
+        <a href="admin.html" class="home-link" title="Back to Home">
+            <div class="logo">🏡</div>
+        </a>
+
+        <div class="page-heading">
+            <h1>Complaint Records</h1>
+            <p>Smart Village Administration Portal</p>
+        </div>
+
+        <div class="admin-profile">
+            <div class="profile-icon">A</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>Village Official</small>
+            </div>
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div>
+                <h2>Complaint Management</h2>
+                <p>View, track and manage complaints submitted by citizens.</p>
+            </div>
+
+            <div class="date-display" id="currentDate"></div>
+        </section>
+
+        <!-- Summary Cards -->
+        <section class="summary-cards">
+
+            <div class="summary-card total-card">
+                <div class="summary-icon">📋</div>
+                <div>
+                    <p>Total Complaints</p>
+                    <h2 id="totalCount">0</h2>
+                </div>
+            </div>
+
+            <div class="summary-card pending-card">
+                <div class="summary-icon">⏳</div>
+                <div>
+                    <p>Pending Complaints</p>
+                    <h2 id="pendingCount">0</h2>
+                </div>
+            </div>
+
+            <div class="summary-card resolved-card">
+                <div class="summary-icon">✓</div>
+                <div>
+                    <p>Resolved Complaints</p>
+                    <h2 id="resolvedCount">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Complaint Table Section -->
+        <section class="records-section">
+
+            <div class="records-header">
+
+                <div>
+                    <h2>Citizen Complaint Records</h2>
+                    <p>All submitted complaints are displayed below.</p>
+                </div>
+
+                <button class="refresh-btn" id="refreshBtn">
+                    ↻ Refresh Records
+                </button>
+
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="table-controls">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="🔍 Search by username or subject..."
+                >
+
+                <select id="statusFilter">
+                    <option value="all">All Complaints</option>
+                    <option value="pending">Pending</option>
+                    <option value="resolved">Not Pending / Resolved</option>
+                </select>
+
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr class="main-heading">
+                            <th rowspan="2">S.No</th>
+                            <th rowspan="2">Username</th>
+                            <th rowspan="2">Subject</th>
+
+                            <th colspan="2">Status</th>
+
+                            <th colspan="2">Officer Assigned</th>
+
+                            <th rowspan="2">Date of Submission</th>
+                            <th rowspan="2">Date of Response</th>
+                            <th rowspan="2">Complaint Form</th>
+                            <th rowspan="2">Actions</th>
+                        </tr>
+
+                        <tr class="sub-heading">
+                            <th>Not Pending</th>
+                            <th>Pending</th>
+                            <th>Name</th>
+                            <th>Ph. No.</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="complaintTableBody">
+
+                        <!-- Complaint records will be inserted using JavaScript -->
+
+                    </tbody>
+
+                </table>
+
+                <div id="emptyMessage" class="empty-message">
+                    <div>📂</div>
+                    <h3>No Complaint Records Found</h3>
+                    <p>Citizen complaints will appear here once submitted.</p>
+                </div>
+
+            </div>
+
+            <div class="table-footer">
+                <p id="recordCount">Showing 0 records</p>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>Complaint Records | Smart Village Administration Portal</p>
+        </footer>
+
+    </main>
+
+    <!-- Complaint Details Popup -->
+    <div class="modal-overlay" id="complaintModal">
+
+        <div class="modal-box">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Complaint Details</h2>
+                    <p>Citizen submitted complaint information</p>
+                </div>
+
+                <button class="close-modal" id="closeModal">
+                    &times;
+                </button>
+            </div>
+
+            <div class="modal-content" id="modalContent"></div>
+
+        </div>
+
+    </div>
+
+    <!-- Assign Officer Popup -->
+    <div class="modal-overlay" id="officerModal">
+
+        <div class="modal-box officer-box">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Assign Officer</h2>
+                    <p>Enter the details of the responsible officer.</p>
+                </div>
+
+                <button class="close-modal" id="closeOfficerModal">
+                    &times;
+                </button>
+            </div>
+
+            <form id="officerForm">
+
+                <label for="officerName">Officer Name</label>
+                <input
+                    type="text"
+                    id="officerName"
+                    placeholder="Enter officer name"
+                    required
+                >
+
+                <label for="officerPhone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="officerPhone"
+                    placeholder="Enter phone number"
+                    pattern="[0-9+\-\s]{7,15}"
+                    required
+                >
+
+                <button type="submit" class="submit-btn">
+                    Assign Officer
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="admincomplaintrecords.js"></script>
+
+</body>
+</html>

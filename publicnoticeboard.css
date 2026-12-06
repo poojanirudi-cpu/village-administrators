@@ -1,0 +1,443 @@
+
+/* ============================================
+   VILLAGE ADMINISTRATOR - NOTICE BOARD
+   AESTHETIC NATURE THEME
+============================================ */
+
+
+/* RESET */
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* ============================================
+   GENERAL PAGE
+============================================ */
+
+body {
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    color: #26382b;
+
+    background:
+        radial-gradient(
+            circle at 8% 12%,
+            rgba(147, 177, 123, 0.22),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 92% 65%,
+            rgba(211, 185, 125, 0.16),
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            #f5f7ed,
+            #edf3e9,
+            #f8f6ed
+        );
+
+    background-attachment: fixed;
+}
+
+
+/* ============================================
+   HEADER
+============================================ */
+
+header {
+    background: linear-gradient(
+        120deg,
+        #173d29,
+        #285d3b,
+        #39734a
+    );
+
+    color: white;
+
+    text-align: center;
+
+    padding: 35px 20px;
+
+    border-bottom: 4px solid #c4a45e;
+
+    box-shadow:
+        0 5px 18px rgba(24, 63, 43, 0.18);
+}
+
+
+header h1 {
+    margin: 0;
+
+    font-size: 36px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.7px;
+}
+
+
+header p {
+    margin-top: 10px;
+
+    font-size: 17px;
+
+    color: #e1eadb;
+}
+
+
+/* ============================================
+   TOP BAR
+============================================ */
+
+.top-bar {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    width: 100%;
+
+    height: 50px;
+
+    background: transparent;
+
+    border: none;
+
+    padding: 0;
+
+    margin-top: 20px;
+}
+
+
+/* ============================================
+   BACK BUTTON
+============================================ */
+
+.back-btn {
+    background: transparent;
+
+    border: none;
+
+    outline: none;
+
+    box-shadow: none;
+
+    color: #285638;
+
+    font-size: 36px;
+
+    font-weight: 900;
+
+    padding: 5px 10px;
+
+    cursor: pointer;
+
+    line-height: 1;
+
+    transition: color 0.3s ease,
+                transform 0.3s ease;
+}
+
+
+.back-btn:hover {
+    background: transparent;
+
+    color: #8a6b32;
+
+    transform: translateX(-4px);
+}
+
+
+.back-btn:focus {
+    outline: none;
+
+    background: transparent;
+}
+
+
+/* ============================================
+   NOTICE BOARD
+============================================ */
+
+.notice-board {
+    width: 85%;
+
+    max-width: 1200px;
+
+    margin: 40px auto 60px;
+}
+
+
+/* ============================================
+   NOTICE CARD
+============================================ */
+
+.notice-card {
+    display: flex;
+
+    align-items: stretch;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    margin-bottom: 28px;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    border: 1px solid #dce7d6;
+
+    border-left: 5px solid #6c9462;
+
+    box-shadow:
+        0 5px 18px rgba(38, 75, 45, 0.08);
+
+    min-height: 220px;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+
+/* CARD HOVER */
+
+.notice-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 28px rgba(38, 75, 45, 0.14);
+}
+
+
+/* ============================================
+   IMAGE CONTAINER
+============================================ */
+
+.notice-image {
+    width: 426px;
+
+    min-width: 300px;
+
+    height: 280px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #e8f0e3,
+        #f4f1e5
+    );
+}
+
+
+/* ACTUAL IMAGE */
+
+.notice-image img {
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    object-position: center;
+
+    transition: transform 0.4s ease;
+}
+
+
+/* IMAGE HOVER */
+
+.notice-card:hover .notice-image img {
+    transform: scale(1.05);
+}
+
+
+/* ============================================
+   NOTICE CONTENT
+============================================ */
+
+.notice-content {
+    flex: 1;
+
+    padding: 28px 32px;
+}
+
+
+.notice-content h2 {
+    margin-top: 0;
+
+    margin-bottom: 12px;
+
+    font-size: 23px;
+
+    color: #245638;
+}
+
+
+.notice-content h2 a {
+    color: #245638;
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+
+.notice-content h2 a:hover {
+    color: #a27b35;
+
+    text-decoration: underline;
+}
+
+
+.notice-content p {
+    line-height: 1.8;
+
+    font-size: 15px;
+
+    color: #4e5e50;
+}
+
+
+/* ============================================
+   DATE
+============================================ */
+
+.date {
+    color: #8b7650;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+/* ============================================
+   MOBILE RESPONSIVE
+============================================ */
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 28px 15px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    .notice-board {
+        width: 92%;
+
+        margin: 25px auto 40px;
+    }
+
+    .notice-card {
+        flex-direction: column;
+
+        min-height: auto;
+    }
+
+    .notice-image {
+        width: 100%;
+
+        min-width: 100%;
+
+        height: 210px;
+    }
+
+    .notice-content {
+        padding: 22px;
+    }
+
+    .notice-content h2 {
+        font-size: 20px;
+    }
+
+}
+/* HEADER */
+header {
+    position: relative;
+    background: linear-gradient(120deg, #173d29, #285d3b, #39734a);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    border-bottom: 4px solid #c4a45e;
+    box-shadow: 0 5px 18px rgba(24, 63, 43, 0.18);
+}
+
+/* BACK BUTTON AT LEFT */
+.top-bar {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.back-btn {
+    color: white;
+    font-size: 38px;
+    font-weight: 900;
+    text-decoration: none;
+    padding: 5px 10px;
+    line-height: 1;
+    transition: 0.3s ease;
+}
+
+.back-btn:hover {
+    color: #e5c77e;
+    transform: translateX(-5px);
+}
+
+/* CENTER HEADER CONTENT */
+.header-content {
+    text-align: center;
+}
+
+/* LARGE PIN ICON */
+.notice-icon {
+    font-size: 75px;
+    margin-bottom: 15px;
+    display: inline-block;
+    filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.25));
+    animation: pinFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes pinFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+
+    50% {
+        transform: translateY(-7px) rotate(5deg);
+    }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    .top-bar {
+        top: 12px;
+        left: 10px;
+    }
+
+    .back-btn {
+        font-size: 32px;
+    }
+
+    header {
+        padding: 65px 15px 28px;
+    }
+}

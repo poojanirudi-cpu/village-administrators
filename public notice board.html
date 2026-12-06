@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Public Notices and Updates Board</title>
+
+    <link rel="stylesheet" href="publicnoticeboard.css">
+</head>
+
+<body>
+
+<header>
+
+    <!-- Back Button on Left Side -->
+    <div class="top-bar">
+        <a href="Userdashboard.html" class="back-btn" aria-label="Go back">
+            &#8592;
+        </a>
+    </div>
+
+    <!-- Centered Notice Icon and Heading -->
+    <div class="header-content">
+
+        <div class="notice-icon">📌</div>
+
+        <h1>Public Notices and Updates Board</h1>
+
+        <p>
+            Official notices and updates from the Village Administrator
+        </p>
+
+    </div>
+
+</header>
+
+
+<main class="notice-board">
+
+    <!-- NOTICE 1: ROAD REPAIR -->
+
+    <div class="notice-card">
+
+        <div class="notice-image">
+            <img src="road-repair.jpg"
+                 alt="Road repair work"
+                 loading="lazy">
+        </div>
+
+        <div class="notice-content">
+
+            <h2>
+                <a href="road- repair .html">
+                    Road Repair Work in Main Street
+                </a>
+            </h2>
+
+            <p class="date">
+                Posted: 20 September 2026
+            </p>
+
+            <p>
+                Road repair work will be carried out in the main street
+                area from 22 September.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- NOTICE 2: GOVERNMENT SCHEME -->
+
+    <div class="notice-card">
+
+        <div class="notice-image">
+            <img src="government-scheme.jpg"
+                 alt="New Government Welfare Scheme"
+                 loading="lazy">
+        </div>
+
+        <div class="notice-content">
+
+            <h2>
+                <a href="government-scheme.html">
+                    New Government Welfare Scheme
+                </a>
+            </h2>
+
+            <p class="date">
+                Posted: 18 September 2026
+            </p>
+
+            <p>
+                Information regarding the newly introduced welfare
+                scheme is now available for eligible residents.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- NOTICE 3: WATER SUPPLY -->
+
+    <div class="notice-card">
+
+        <div class="notice-image">
+            <img src="water-supply.jpeg"
+                 alt="Water supply maintenance"
+                 loading="lazy">
+        </div>
+
+        <div class="notice-content">
+
+</a>
+            <h2>
+                <a href="water-maintenance.html">
+                    Water Supply Maintenance
+                </a>
+            </h2>
+
+            <p class="date">
+                Posted: 15 September 2026
+            </p>
+
+            <p>
+                Water supply will be temporarily interrupted in
+                selected areas due to maintenance work.
+            </p>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<script>
+
+// BACK BUTTON FUNCTIONALITY
+
+document.getElementById("backBtn").addEventListener("click", function () {
+
+    if (
+        document.referrer &&
+        new URL(document.referrer).origin === window.location.origin
+    ) {
+
+        window.history.back();
+
+    } else {
+
+        window.location.href = "index.html";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

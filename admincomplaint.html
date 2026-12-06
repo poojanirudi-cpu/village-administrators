@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Village Administrators - Complaint (Admin View)</title>
+
+    <link rel="stylesheet" href="compaintadmin.css">
+</head>
+<body>
+
+<!-- Top Bar -->
+<header class="top-bar">
+    <button type="button" class="back-btn" id="backBtn">
+        &#8592; Back
+    </button>
+
+    <h1 class="page-title">Complaint</h1>
+</header>
+
+<main class="container">
+
+    <section class="records-section">
+        <div class="section-head">
+            <h2>Complaint Records</h2>
+            <span class="admin-tag">Admin View</span>
+        </div>
+
+        <p class="section-description">
+            Complaints submitted by villagers. A complaint stays pending
+            until an officer is assigned.
+        </p>
+
+        <div class="table-wrapper">
+            <table id="adminTable">
+                <thead>
+                    <tr>
+                        <th rowspan="2">S.No.</th>
+                        <th rowspan="2">Date of Submission</th>
+                        <th rowspan="2">Username</th>
+                        <th rowspan="2">Subject</th>
+                        <th colspan="2">Status</th>
+                        <th rowspan="2">Officer Assigned</th>
+                    </tr>
+                    <tr>
+                        <th>Pending</th>
+                        <th>Not Pending</th>
+                    </tr>
+                </thead>
+
+                <tbody id="adminBody">
+                    <tr>
+                        <td colspan="7" class="empty-cell">
+                            No complaints have been submitted yet.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script src="admincomplaint.js"></script>
+
+</body>
+</html>
+

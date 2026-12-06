@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Village Administrators - Complaint Form</title>
+
+    <link rel="stylesheet" href="complaint.css">
+</head>
+<body>
+
+    
+<!-- TOP HEADER -->
+<header class="top-bar">
+
+    <!-- Back Button -->
+    <a href="Userdashboard.html"
+       class="back-btn"
+       aria-label="Go back">
+        &#8592;
+    </a>
+
+    <!-- Page Heading -->
+    <h1 class="page-title">Complaint Form</h1>
+
+</header>
+
+
+    
+
+    <main class="container">
+
+        <!-- Complaint Submission Form -->
+        <section class="form-section">
+            <h2 class="section-title">Submit a Complaint</h2>
+            <p class="section-description">
+                Report a village issue to the concerned authorities.
+            </p>
+
+            <form id="complaintForm">
+
+                <!-- Submission Date -->
+                <div class="form-group">
+                    <label for="submissionDate">Date of Submission</label>
+                    <input type="date" id="submissionDate"
+                           name="submissionDate" required>
+                </div>
+
+                <!-- Complaint Type -->
+                <div class="form-group">
+                    <label for="complaintType">Complaint Type</label>
+
+                    <select id="complaintType" name="complaintType" required>
+                        <option value="">-- Select Complaint Type --</option>
+                        <option value="Water Supply">Water Supply</option>
+                        <option value="Roads">Roads and Street Damage</option>
+                        <option value="Drainage">Drainage and Sewage</option>
+                        <option value="Street Lights">Street Lights</option>
+                        <option value="Sanitation">Sanitation and Garbage</option>
+                        <option value="Electricity">Electricity</option>
+                        <option value="Public Property">Public Property</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <!-- Other Complaint Type -->
+                <div class="form-group" id="otherTypeGroup"
+                     style="display: none;">
+                    <label for="otherComplaintType">
+                        Specify Complaint Type
+                    </label>
+
+                    <input type="text" id="otherComplaintType"
+                           name="otherComplaintType"
+                           placeholder="Enter complaint type">
+                </div>
+
+                <!-- Complaint Against -->
+                <div class="form-group">
+                    <label for="complaintAgainst">Complaint Against</label>
+
+                    <input type="text" id="complaintAgainst"
+                           name="complaintAgainst"
+                           placeholder="Person, department or authority"
+                           required>
+                </div>
+
+                <!-- Incident Location -->
+                <div class="form-group">
+                    <label for="location">Location of Incident</label>
+
+                    <input type="text" id="location" name="location"
+                           placeholder="Village, ward number or landmark"
+                           required>
+                </div>
+
+                <!-- Subject -->
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+
+                    <input type="text" id="subject" name="subject"
+                           placeholder="Brief subject of the complaint"
+                           required>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group description-group">
+                    <label for="description">Description</label>
+
+                    <textarea id="description" name="description"
+                              placeholder="Explain the issue in detail..."
+                              rows="5" required></textarea>
+                </div>
+
+                <!-- Witnesses -->
+                <div class="form-group">
+                    <label for="witnesses">Witnesses</label>
+
+                    <textarea id="witnesses" name="witnesses"
+                              placeholder="Witness names or details (optional)"
+                              rows="3"></textarea>
+                </div>
+
+                <!-- Phone Number -->
+                <div class="form-group">
+                    <label for="phoneNumber">Phone Number</label>
+
+                    <input type="tel" id="phoneNumber" name="phoneNumber"
+                           placeholder="Enter your contact number"
+                           pattern="[0-9]{10}"
+                           maxlength="10"
+                           inputmode="numeric"
+                           title="Enter a 10-digit phone number"
+                           required>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="form-group">
+                    <label for="imageUpload">Upload Image</label>
+
+                    <div>
+                        <input type="file" id="imageUpload"
+                               name="imageUpload"
+                               accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+
+                        <small class="hint">
+                            Optional: JPG or PNG, maximum size 5 MB.
+                        </small>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-group submit-group">
+                    <button type="submit" class="submit-btn">
+                        Submit Complaint
+                    </button>
+                </div>
+
+                <!-- Success Message -->
+                <div id="successMessage" class="success-message"
+                     role="status" aria-live="polite"></div>
+
+            </form>
+        </section>
+
+        <!-- Complaint Records -->
+        <section class="records-section">
+            <h2>Complaint Records</h2>
+
+            <p class="section-description">
+                View complaints submitted through this form.
+            </p>
+
+            <div class="table-wrapper">
+                <table id="recordsTable">
+                    <thead>
+    <tr>
+        <th>S.No.</th>
+        <th>Status</th>
+        <th>Subject</th>
+        <th>Officer Name</th>
+        <th>Officer Phone no.</th>
+        <th>Date of Submission</th>
+        <th>Action</th>
+    </tr>
+</thead>
+
+                    <tbody id="recordsBody">
+                        <tr>
+                            <td colspan="6">No complaint records available.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="complaint.js"></script>
+</body>
+</html>

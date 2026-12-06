@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | The Village Administrator</title>
+
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="dashboard-page">
+
+    <aside class="sidebar">
+        <a href="admin_dashboard.html" class="sidebar-brand">
+            <i class="fas fa-leaf"></i>
+            <span>Village Admin</span>
+        </a>
+
+        <div class="admin-profile">
+            <div class="profile-avatar"><i class="fas fa-user-shield"></i></div>
+            <div>
+                <strong>Administrator</strong>
+                <small>Village Management</small>
+            </div>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+            <a class="selected" href="admin_dashboard.html">
+                <i class="fas fa-chart-pie"></i> Dashboard
+            </a>
+            <a href="admin_residents.php">
+                <i class="fas fa-users"></i> Manage Residents
+            </a>
+            <a href="admincomplaint.html">
+                <i class="fas fa-file-circle-exclamation"></i> Complaints
+            </a>
+            <a href="admin_notice.html">
+                <i class="fas fa-bullhorn"></i> Public Notices
+            </a>
+            <a href="electionadmin.html">
+                <i class="fas fa-check-to-slot"></i> Elections
+            </a>
+            <a href="admincal.html">
+                <i class="fas fa-calendar-days"></i> Village Calendar
+            </a>
+            <a href="admincommunityfund.html">
+                <i class="fas fa-coins"></i> Community Finance
+            </a>
+            
+        </nav>
+
+       
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-topbar">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Overview of your village community</p>
+            </div>
+
+            <a class="topbar-home" href="index.html">
+                <i class="fas fa-house"></i> Home
+            </a>
+        </header>
+
+        <section class="welcome-banner">
+            <div>
+                <span class="eyebrow">VILLAGE MANAGEMENT PORTAL</span>
+                <h2>Welcome, Administrator! 🌿</h2>
+                <p>Together, let's build a cleaner, safer and stronger village.</p>
+            </div>
+            <div class="welcome-icon"><i class="fas fa-house-chimney-window"></i></div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-icon residents-icon"><i class="fas fa-users"></i></div>
+                <p>Total Residents</p>
+                <h3>—</h3>
+                <small>Connect to database for live count</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon complaints-icon"><i class="fas fa-file-circle-exclamation"></i></div>
+                <p>Pending Complaints</p>
+                <h3>—</h3>
+                <small>Connect to complaint records</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon notices-icon"><i class="fas fa-bullhorn"></i></div>
+                <p>Published Notices</p>
+                <h3>—</h3>
+                <small>Connect to notices database</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon events-icon"><i class="fas fa-calendar-check"></i></div>
+                <p>Upcoming Events</p>
+                <h3>—</h3>
+                <small>Connect to village calendar</small>
+            </article>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Village Administration</h2>
+                        <p>Choose a service to manage</p>
+                    </div>
+                    <i class="fas fa-seedling panel-leaf"></i>
+                </div>
+
+                <div class="management-grid">
+                    <a class="management-card" href="admin_residents.php">
+                        <span class="management-icon green">
+                            <i class="fas fa-users"></i>
+                        </span>
+                        <strong>Residents</strong>
+                        <small>View and manage accounts</small>
+                        <span class="manage-link">Manage <i class="fas fa-arrow-right"></i></span>
+                    </a>
+
+                    <a class="management-card" href="admin_complaints.php">
+                        <span class="management-icon orange">
+                            <i class="fas fa-clipboard-list"></i>
+                        </span>
+                        <strong>Complaints</strong>
+                        <small>Review and update issues</small>
+                        <span class="manage-link">Manage <i class="fas fa-arrow-right"></i></span>
+                    </a>
+
+                    <a class="management-card" href="admin_notices.php">
+                        <span class="management-icon blue">
+                            <i class="fas fa-bullhorn"></i>
+                        </span>
+                        <strong>Public Notices</strong>
+                        <small>Create village announcements</small>
+                        <span class="manage-link">Manage <i class="fas fa-arrow-right"></i></span>
+                    </a>
+
+                    <a class="management-card" href="admin_elections.php">
+                        <span class="management-icon purple">
+                            <i class="fas fa-check-to-slot"></i>
+                        </span>
+                        <strong>Elections</strong>
+                        <small>Manage candidate information</small>
+                        <span class="manage-link">Manage <i class="fas fa-arrow-right"></i></span>
+                    </a>
+
+                    <a class="management-card" href="admin_calendar.php">
+                        <span class="management-icon pink">
+                            <i class="fas fa-calendar-days"></i>
+                        </span>
+                        <strong>Village Calendar</strong>
+                        <small>Add events and meetings</small>
+                        <span class="manage-link">Manage <i class="fas fa-arrow-right"></i></span>
+                    </a>
+
+                    <a class="management-card" href="admin_finance.php">
+                        <span class="management-icon gold">
+                            <i class="fas fa-coins"></i>
+                        </span>
+                        <strong>Community Finance</strong>
+                        <small>Update funds and contributions</small>
+                        <span class="manage-link">Manage <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+            </article>
+
+            <aside class="panel quick-panel">
+                <h2>Quick Actions</h2>
+                <p>Common administration tasks</p>
+
+                <a href="admin_notices.php" class="quick-action">
+                    <span><i class="fas fa-plus"></i></span>
+                    <div><strong>Publish a Notice</strong><small>Share an important update</small></div>
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+
+                <a href="admin_calendar.php" class="quick-action">
+                    <span><i class="fas fa-calendar-plus"></i></span>
+                    <div><strong>Add Village Event</strong><small>Schedule a meeting or festival</small></div>
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+
+                <a href="admin_complaints.php" class="quick-action">
+                    <span><i class="fas fa-clipboard-check"></i></span>
+                    <div><strong>Review Complaints</strong><small>Update issue progress</small></div>
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+
+                <div class="village-message">
+                    <i class="fas fa-leaf"></i>
+                    <h3>A Developed Village</h3>
+                    <p>A stronger community begins with transparent governance.</p>
+                </div>
+            </aside>
+        </section>
+
+        <footer class="dashboard-footer">
+            <i class="fas fa-leaf"></i>
+            The Village Administrator · Community for a Better Tomorrow
+        </footer>
+    </main>
+
+</body>
+</html>
+```

@@ -1,0 +1,533 @@
+complaint form admin html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Village Administrators - Complaint</title>
+
+    <link rel="stylesheet" href="admin-complaint.css">
+</head>
+
+<body>
+
+    <!-- ================================
+         TOP BAR
+    ================================= -->
+
+    <header class="top-bar">
+
+        <button type="button" class="back-btn" id="backBtn">
+            &#8592; Back
+        </button>
+
+        <h1 class="page-title">
+            Complaint Records
+        </h1>
+
+    </header>
+
+
+    <!-- ================================
+         MAIN CONTENT
+    ================================= -->
+
+    <main class="container">
+
+        <section class="complaint-section">
+
+            
+
+            <p class="section-description">
+                View and manage complaints submitted by users.
+            </p>
+
+
+            <!-- ================================
+                 TABLE
+            ================================= -->
+
+            <div class="table-wrapper">
+
+                <table id="complaintTable">
+
+                    <thead>
+
+                        <!-- Main headings -->
+
+                        <tr>
+
+                            <th rowspan="2">
+                                S.No.
+                            </th>
+
+                            <th rowspan="2">
+                                Date of Submission
+                            </th>
+
+                            <th rowspan="2">
+                                Username
+                            </th>
+
+                            <th rowspan="2">
+                                Subject
+                            </th>
+
+                            <th colspan="2">
+                                Status
+                            </th>
+
+                            <th rowspan="2">
+                                Officer Assigned
+                            </th>
+
+                        </tr>
+
+
+                        <!-- Status subheadings -->
+
+                        <tr>
+
+                            <th>
+                                Pending
+                            </th>
+
+                            <th>
+                                Not Pending
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="complaintTableBody">
+
+                        <!-- JavaScript inserts complaints here -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Empty message -->
+
+            <div
+                id="emptyMessage"
+                class="empty-message"
+            >
+                No complaints have been submitted yet.
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="admincomplaint.js"></script>
+
+</body>
+
+</html>
+js code
+'use strict';
+
+
+/* ============================================
+   DOM ELEMENTS
+============================================ */
+
+const tableBody =
+    document.getElementById('complaintTableBody');
+
+const emptyMessage =
+    document.getElementById('emptyMessage');
+
+const backBtn =
+    document.getElementById('backBtn');
+
+
+/* ============================================
+   STORAGE
+============================================ */
+
+const STORAGE_KEY = 'complaintRecords';
+
+
+/* ============================================
+   LOAD COMPLAINTS
+============================================ */
+
+function loadComplaints() {
+
+    const stored =
+        localStorage.getItem(STORAGE_KEY);
+
+
+    /* No complaints */
+
+    if (!stored) {
+
+        return [];
+
+    }
+
+
+    try {
+
+        const data =
+            JSON.parse(stored);
+
+
+        if (Array.isArray(data)) {
+
+            return data;
+
+        }
+
+
+        return [];
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            'Unable to read complaint records:',
+            error
+        );
+
+        return [];
+
+    }
+
+}
+
+
+/* ============================================
+   FORMAT DATE
+============================================ */
+
+function formatDate(dateString) {
+
+    if (!dateString) {
+
+        return '';
+
+    }
+
+
+    const parts =
+        dateString.split('-');
+
+
+    if (parts.length !== 3) {
+
+        return dateString;
+
+    }
+
+
+    return `${parts[2]}-${parts[1]}-${parts[0]}`;
+
+}
+
+
+/* ============================================
+   CREATE TABLE CELL
+============================================ */
+
+function createCell(
+    text,
+    className = ''
+) {
+
+    const cell =
+        document.createElement('td');
+
+
+    cell.textContent =
+        text || '';
+
+
+    if (className) {
+
+        cell.className =
+            className;
+
+    }
+
+
+    return cell;
+
+}
+
+
+/* ============================================
+   DISPLAY COMPLAINTS
+============================================ */
+
+function renderComplaints() {
+
+    const complaints =
+        loadComplaints();
+
+
+    /* Clear old rows */
+
+    tableBody.innerHTML = '';
+
+
+    /* ========================================
+       NO COMPLAINTS
+    ======================================== */
+
+    if (complaints.length === 0) {
+
+        emptyMessage.style.display =
+            'block';
+
+        return;
+
+    }
+
+
+    emptyMessage.style.display =
+        'none';
+
+
+    /* ========================================
+       CREATE ROWS
+    ======================================== */
+
+    complaints.forEach(
+        function (complaint, index) {
+
+            const row =
+                document.createElement('tr');
+
+
+            /* --------------------------------
+               S.NO.
+            -------------------------------- */
+
+            row.appendChild(
+                createCell(
+                    index + 1
+                )
+            );
+
+
+            /* --------------------------------
+               DATE
+            -------------------------------- */
+
+            row.appendChild(
+                createCell(
+                    formatDate(
+                        complaint.date
+                    ),
+                    'date-cell'
+                )
+            );
+
+
+            /* --------------------------------
+               USERNAME
+            -------------------------------- */
+
+            /*
+             * Username will eventually come
+             * from the backend/login system.
+             */
+
+            row.appendChild(
+                createCell(
+                    complaint.username ||
+                    'Unknown',
+                    'username-cell'
+                )
+            );
+
+
+            /* --------------------------------
+               SUBJECT
+            -------------------------------- */
+
+            row.appendChild(
+                createCell(
+                    complaint.subject ||
+                    '',
+                    'subject-cell'
+                )
+            );
+
+
+            /* --------------------------------
+               STATUS - PENDING
+            -------------------------------- */
+
+            const pendingCell =
+                document.createElement('td');
+
+            pendingCell.className =
+                'status-cell';
+
+
+            /* Default status is Pending */
+
+            const status =
+                complaint.status ||
+                'Pending';
+
+
+            if (
+                status.toLowerCase() ===
+                'pending'
+            ) {
+
+                pendingCell.textContent =
+                    '✓';
+
+                pendingCell.classList.add(
+                    'pending-active'
+                );
+
+            }
+
+            else {
+
+                pendingCell.textContent =
+                    '—';
+
+                pendingCell.classList.add(
+                    'status-empty'
+                );
+
+            }
+
+
+            row.appendChild(
+                pendingCell
+            );
+
+
+            /* --------------------------------
+               STATUS - NOT PENDING
+            -------------------------------- */
+
+            const notPendingCell =
+                document.createElement('td');
+
+            notPendingCell.className =
+                'status-cell';
+
+
+            if (
+                status.toLowerCase() !==
+                'pending'
+            ) {
+
+                notPendingCell.textContent =
+                    '✓';
+
+                notPendingCell.classList.add(
+                    'not-pending-active'
+                );
+
+            }
+
+            else {
+
+                notPendingCell.textContent =
+                    '—';
+
+                notPendingCell.classList.add(
+                    'status-empty'
+                );
+
+            }
+
+
+            row.appendChild(
+                notPendingCell
+            );
+
+
+            /* --------------------------------
+               OFFICER ASSIGNED
+            -------------------------------- */
+
+            row.appendChild(
+                createCell(
+                    complaint.officer ||
+                    'Not Assigned',
+                    'officer-cell'
+                )
+            );
+
+
+            /* --------------------------------
+               ADD ROW
+            -------------------------------- */
+
+            tableBody.appendChild(row);
+
+        }
+    );
+
+}
+
+
+/* ============================================
+   BACK BUTTON
+============================================ */
+
+backBtn.addEventListener(
+    'click',
+    function () {
+
+        window.history.back();
+
+    }
+);
+
+
+/* ============================================
+   INITIAL LOAD
+============================================ */
+
+renderComplaints();
+
+
+/* ============================================
+   AUTOMATIC REFRESH
+============================================ */
+
+/*
+ * Useful during frontend development.
+ *
+ * If another page changes localStorage,
+ * the admin page checks for updates.
+ */
+
+window.addEventListener(
+    'storage',
+    function (event) {
+
+        if (
+            event.key === STORAGE_KEY
+        ) {
+
+            renderComplaints();
+
+        }
+
+    }
+);

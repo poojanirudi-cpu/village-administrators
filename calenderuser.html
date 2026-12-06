@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Village Community Calendar</title>
+    <link rel="stylesheet" href="villagecalenderstyle.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="logo">🏡</div>
+            <div>
+                <h1>Village Community Calendar</h1>
+                <p id="roleLabel">Village events and personal plans</p>
+            </div>
+        </div>
+
+        <div class="topbar-actions">
+            <button id="notifyBtn" class="btn ghost" type="button">
+                🔔 Enable Notifications
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <main class="layout">
+
+        <!-- CALENDAR -->
+        <section class="calendar-card">
+            <div class="cal-head">
+                <button id="prevBtn" class="nav-btn" type="button"
+                        aria-label="Previous month">‹</button>
+
+                <h2 id="monthLabel">Month</h2>
+
+                <button id="nextBtn" class="nav-btn" type="button"
+                        aria-label="Next month">›</button>
+
+                <button id="todayBtn" class="btn ghost small" type="button">
+                    Today
+                </button>
+            </div>
+
+            <div class="weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div id="calendarGrid" class="days"></div>
+
+            <div class="legend">
+                <span><i class="dot community"></i> Community event</span>
+                <span><i class="dot personal"></i> Personal event</span>
+            </div>
+        </section>
+
+        <!-- SIDEBAR -->
+        <aside class="side">
+
+            <div class="panel">
+                <h3 id="dayPanelTitle">Events</h3>
+
+                <div id="dayEvents" class="event-list"></div>
+
+                <button id="addEventBtn" class="btn primary full" type="button">
+                    + Add Event
+                </button>
+            </div>
+
+            <div class="panel">
+                <h3>Upcoming Events</h3>
+                <div id="upcomingList" class="event-list"></div>
+            </div>
+
+        </aside>
+    </main>
+</div>
+
+<!-- ADD / EDIT EVENT MODAL -->
+<div id="eventModal" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true"
+         aria-labelledby="modalTitle">
+
+        <h3 id="modalTitle">Add Event</h3>
+
+        <form id="eventForm">
+
+            <label>
+                Event title
+                <input id="fTitle" type="text" maxlength="60"
+                       required placeholder="e.g. Village clean-up drive">
+            </label>
+
+            <div class="row">
+                <label>
+                    Date
+                    <input id="fDate" type="date" required>
+                </label>
+
+                <label>
+                    Time (optional)
+                    <input id="fTime" type="time">
+                </label>
+            </div>
+
+            <div class="row">
+                <label>
+                    Category
+                    <select id="fCategory">
+                        <option value="festival">🎉 Festival</option>
+                        <option value="meeting">📋 Meeting</option>
+                        <option value="sports">⚽ Sports</option>
+                        <option value="culture">🎭 Culture</option>
+                        <option value="personal" selected>👤 Personal</option>
+                        <option value="other">📌 Other</option>
+                    </select>
+                </label>
+
+                <label>
+                    Reminder
+                    <select id="fRemind">
+                        <option value="0">No reminder</option>
+                        <option value="5">5 minutes before</option>
+                        <option value="15">15 minutes before</option>
+                        <option value="30" selected>30 minutes before</option>
+                        <option value="60">1 hour before</option>
+                        <option value="120">2 hours before</option>
+                        <option value="1440">1 day before</option>
+                    </select>
+                </label>
+            </div>
+
+            <label>
+                Description
+                <textarea id="fDesc" rows="3" maxlength="200"
+                          placeholder="Optional details..."></textarea>
+            </label>
+
+            <p class="hint" id="ownerNote">
+                Add an event to your personal calendar.
+            </p>
+
+            <div class="modal-actions">
+                <button type="button" class="btn ghost" id="cancelBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn primary">
+                    Save Event
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- TOAST MESSAGES -->
+<div id="toastWrap" class="toast-wrap"></div>
+
+<script src="villagecalenderjavascript.js"></script>
+</body>
+</html>

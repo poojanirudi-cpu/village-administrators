@@ -1,0 +1,788 @@
+
+/* =====================================
+   GENERAL STYLING
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        125deg,
+        #eaf3ff,
+        #f5f7fc,
+        #e6f1fa,
+        #f4f0ff
+    );
+    background-size: 300% 300%;
+    animation: backgroundFlow 18s ease infinite;
+    color: #243247;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* =====================================
+   ENHANCED ANIMATED BACKGROUND
+===================================== */
+
+.background-animation {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Floating decorative bubbles */
+
+.bubble {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        rgba(87, 155, 220, 0.16),
+        rgba(160, 190, 255, 0.07)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 8px 35px rgba(85, 135, 195, 0.08);
+    animation: floatBubble 14s infinite ease-in-out;
+}
+
+/* Different bubble sizes and positions */
+
+.bubble1 {
+    width: 230px;
+    height: 230px;
+    top: 5%;
+    left: -70px;
+}
+
+.bubble2 {
+    width: 150px;
+    height: 150px;
+    top: 65%;
+    left: 82%;
+    animation-delay: 2s;
+}
+
+.bubble3 {
+    width: 90px;
+    height: 90px;
+    top: 25%;
+    left: 75%;
+    animation-delay: 4s;
+}
+
+.bubble4 {
+    width: 280px;
+    height: 280px;
+    top: 75%;
+    left: 15%;
+    animation-delay: 3s;
+}
+
+.bubble5 {
+    width: 120px;
+    height: 120px;
+    top: 45%;
+    left: 45%;
+    animation-delay: 5s;
+}
+
+.bubble6 {
+    width: 190px;
+    height: 190px;
+    top: -80px;
+    left: 55%;
+    animation-delay: 1s;
+}
+
+/* Background gradient animation */
+
+@keyframes backgroundFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Bubble movement */
+
+@keyframes floatBubble {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    25% {
+        transform: translate(25px, -35px) scale(1.08);
+    }
+
+    50% {
+        transform: translate(-15px, -65px) scale(0.95);
+    }
+
+    75% {
+        transform: translate(30px, -20px) scale(1.05);
+    }
+}
+
+/* =====================================
+   TOP NAVIGATION BAR
+===================================== */
+
+.topbar {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 20px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 20px rgba(40, 80, 130, 0.07);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+    position: relative;
+    z-index: 2;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    color: #245b92;
+    letter-spacing: 0.3px;
+}
+
+.topbar p {
+    font-size: 12px;
+    color: #8491a2;
+    margin-top: 4px;
+}
+
+/* Right navigation section */
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* HOME BUTTON */
+
+.home-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    background: linear-gradient(135deg, #347bb7, #245b92);
+    color: white;
+    padding: 10px 19px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(36, 91, 146, 0.18);
+    transition: all 0.3s ease;
+}
+
+.home-btn span {
+    font-size: 19px;
+}
+
+.home-btn:hover {
+    background: linear-gradient(135deg, #245b92, #194775);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 17px rgba(36, 91, 146, 0.25);
+}
+
+/* ADMIN INFORMATION */
+
+.admin-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-icon {
+    background: #e5effb;
+    color: #245b92;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.admin-info strong,
+.admin-info small {
+    display: block;
+}
+
+.admin-info strong {
+    font-size: 13px;
+}
+
+.admin-info small {
+    font-size: 11px;
+    color: #8995a4;
+    margin-top: 3px;
+}
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 35px 6%;
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.welcome-section h2 {
+    font-size: 24px;
+    color: #263b55;
+}
+
+.welcome-section p {
+    color: #8491a2;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+.notification-btn {
+    background: #e9f2fc;
+    color: #245b92;
+    padding: 12px 18px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.notification-btn:hover {
+    background: #dceafa;
+}
+
+.notification-btn.enabled {
+    background: #e4f6ec;
+    color: #23804b;
+}
+
+/* =====================================
+   DASHBOARD LAYOUT
+===================================== */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+/* GLASS EFFECT CARDS */
+
+.calendar-card,
+.event-card,
+.upcoming-card {
+    background: rgba(255, 255, 255, 0.93);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 15px;
+    padding: 23px;
+    box-shadow: 0 8px 30px rgba(34, 60, 90, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    transition: box-shadow 0.3s ease;
+}
+
+.calendar-card:hover,
+.event-card:hover,
+.upcoming-card:hover {
+    box-shadow: 0 12px 35px rgba(34, 60, 90, 0.11);
+}
+
+/* =====================================
+   CALENDAR HEADER
+===================================== */
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.calendar-header h2 {
+    font-size: 21px;
+    color: #294d73;
+}
+
+.calendar-header p,
+.card-subtitle {
+    color: #9aa5b2;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.calendar-navigation button {
+    background: #eef4fa;
+    color: #315e8a;
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.calendar-navigation button:hover {
+    background: #dceafa;
+}
+
+/* =====================================
+   WEEKDAYS
+===================================== */
+
+.weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.weekdays div {
+    text-align: center;
+    color: #8c99a9;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 10px 0;
+}
+
+/* =====================================
+   CALENDAR DATE CELLS
+===================================== */
+
+.calendar-day {
+    min-height: 85px;
+    border: 1px solid #edf1f5;
+    border-radius: 9px;
+    padding: 9px;
+    cursor: pointer;
+    position: relative;
+    background: #ffffff;
+    transition: 0.2s;
+    overflow: hidden;
+}
+
+.calendar-day:hover {
+    border-color: #79a9da;
+    background: #f5f9fe;
+    transform: translateY(-2px);
+}
+
+.calendar-day .day-number {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.calendar-day.other-month {
+    opacity: 0.35;
+}
+
+.calendar-day.today {
+    background: #edf5ff;
+    border-color: #6c9fd2;
+}
+
+.calendar-day.selected {
+    background: #e1efff;
+    border: 2px solid #397ebc;
+}
+
+.calendar-day.has-event::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #e5a33c;
+    border-radius: 50%;
+    right: 9px;
+    top: 12px;
+}
+
+.day-event {
+    display: block;
+    margin-top: 8px;
+    padding: 4px;
+    background: #edf4fc;
+    color: #315e8a;
+    font-size: 10px;
+    border-radius: 4px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* =====================================
+   CALENDAR LEGEND
+===================================== */
+
+.calendar-legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 23px;
+    font-size: 11px;
+    color: #8491a2;
+}
+
+.calendar-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.event-dot {
+    background: #e5a33c;
+}
+
+.today-dot {
+    background: #6c9fd2;
+}
+
+.selected-dot {
+    background: #397ebc;
+}
+
+/* =====================================
+   SIDE PANEL
+===================================== */
+
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.event-card h3,
+.upcoming-card h3 {
+    font-size: 17px;
+    color: #294d73;
+}
+
+/* =====================================
+   EVENT FORM
+===================================== */
+
+#eventForm {
+    margin-top: 20px;
+}
+
+#eventForm label {
+    display: block;
+    font-size: 12px;
+    color: #546477;
+    font-weight: 600;
+    margin: 14px 0 7px;
+}
+
+#eventForm input,
+#eventForm select,
+#eventForm textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #e2e8ef;
+    border-radius: 7px;
+    outline: none;
+    font-size: 12px;
+    color: #334155;
+    background: #fbfcfe;
+}
+
+#eventForm input:focus,
+#eventForm select:focus,
+#eventForm textarea:focus {
+    border-color: #659bd0;
+    box-shadow: 0 0 0 3px rgba(101, 155, 208, 0.1);
+}
+
+#eventForm textarea {
+    resize: vertical;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.save-btn {
+    flex: 1;
+    padding: 12px;
+    background: #2e6fa8;
+    color: #ffffff;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.save-btn:hover {
+    background: #245b92;
+}
+
+.cancel-btn {
+    padding: 12px;
+    background: #eef1f5;
+    color: #536274;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+/* =====================================
+   UPCOMING EVENTS
+===================================== */
+
+.upcoming-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.event-count {
+    background: #e8f1fc;
+    color: #2e6fa8;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.upcoming-events {
+    margin-top: 17px;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.upcoming-item {
+    padding: 13px;
+    border: 1px solid #edf1f5;
+    border-radius: 9px;
+    margin-bottom: 11px;
+    animation: appear 0.3s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.upcoming-item h4 {
+    font-size: 13px;
+    color: #344b63;
+    margin-bottom: 6px;
+}
+
+.upcoming-item p {
+    font-size: 11px;
+    color: #8996a5;
+    margin-top: 5px;
+}
+
+.category-tag {
+    display: inline-block;
+    padding: 4px 8px;
+    background: #edf4fc;
+    color: #346a9f;
+    font-size: 10px;
+    border-radius: 20px;
+    margin-bottom: 7px;
+}
+
+.event-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.event-actions button {
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 5px;
+}
+
+.edit-btn {
+    background: #eaf2fc;
+    color: #2e6fa8;
+}
+
+.delete-btn {
+    background: #fff0ef;
+    color: #cf5a52;
+}
+
+.empty-message {
+    font-size: 12px;
+    color: #a1aab5;
+    padding: 15px 0;
+    text-align: center;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+    padding: 30px 0 10px;
+    color: #8798aa;
+    font-size: 11px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 950px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .side-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .container {
+        padding: 25px 4%;
+    }
+
+    .topbar {
+        padding: 16px 4%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .topbar h1 {
+        font-size: 20px;
+    }
+
+    .nav-right {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .admin-info strong {
+        font-size: 11px;
+    }
+
+    .home-btn {
+        padding: 9px 13px;
+    }
+
+    .welcome-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .side-panel {
+        display: flex;
+    }
+
+    .calendar-card {
+        padding: 12px;
+    }
+
+    .calendar-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .calendar-day {
+        min-height: 65px;
+        padding: 5px;
+    }
+
+    .day-event {
+        font-size: 8px;
+        padding: 3px;
+    }
+
+    .weekdays div {
+        font-size: 10px;
+    }
+
+    .calendar-legend {
+        gap: 10px;
+        font-size: 10px;
+    }
+}
+
+/* =====================================
+   REDUCED MOTION ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

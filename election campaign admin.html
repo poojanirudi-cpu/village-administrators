@@ -1,0 +1,69 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Election Campaign</title>
+  <link rel="stylesheet" href="election campaign admin.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="admin.html" class="back-button">← Back</a>
+    <h1>Election Campaign</h1>
+    <span class="admin-label">Admin Panel</span>
+  </header>
+
+  <main class="container">
+
+    <!-- Campaign information -->
+    <section class="campaign-info">
+
+      <div class="campaign-field">
+        <label for="campaignTitle">Campaign Title</label>
+        <input
+          type="text"
+          id="campaignTitle"
+          placeholder="Enter election campaign title"
+        >
+      </div>
+
+      <div class="campaign-field">
+        <label for="campaignDate">Election Date</label>
+        <input type="date" id="campaignDate">
+      </div>
+
+    </section>
+
+    <div class="section-heading">
+      <h2>Election Candidates</h2>
+      <p>Upload candidate photographs and enter their details.</p>
+    </div>
+
+    <!-- Candidate cards are added here -->
+    <section class="candidate-layout" id="candidateLayout">
+    </section>
+
+    <!-- Add candidate button -->
+    <div class="add-area">
+      <button type="button" class="add-button" id="addCandidate">
+        <span>+</span>
+        Add Candidate
+      </button>
+    </div>
+
+    <!-- Save campaign -->
+    <div class="save-area">
+      <button type="button" class="save-button" id="saveCampaign">
+        Save Campaign
+      </button>
+      <p id="saveMessage"></p>
+    </div>
+
+  </main>
+
+  <script src="election campaing admin.js"></script>
+</body>
+</html>

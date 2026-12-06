@@ -1,0 +1,687 @@
+/* =========================================
+   VILLAGE ADMINISTRATOR
+   Sunset Storybook Theme
+========================================= */
+
+:root {
+    --cream: #fffaf0;
+    --paper: #fffdf8;
+    --peach: #f5b79d;
+    --coral: #df8067;
+    --yellow: #ffd777;
+    --sage: #a8c69a;
+    --green: #547c55;
+    --forest: #284d3b;
+    --muted: #748576;
+    --line: #e9e5d7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--forest);
+    background: linear-gradient(
+        180deg,
+        #f9d6bd 0%,
+        #fff0d4 43%,
+        #e5edce 100%
+    );
+    overflow-x: hidden;
+    isolation: isolate;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =========================================
+   ANIMATED LANDSCAPE
+========================================= */
+
+.landscape {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.sun {
+    position: absolute;
+    top: 105px;
+    right: 13%;
+    width: 105px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 35% 35%,
+        #fff9c9,
+        #ffd777 65%,
+        #f4bd6d
+    );
+    box-shadow:
+        0 0 35px #ffd77780,
+        0 0 90px #ffca6b40;
+    animation: sun-float 7s ease-in-out infinite alternate;
+}
+
+@keyframes sun-float {
+    to {
+        transform: translateY(15px) scale(1.06);
+    }
+}
+
+.cloud {
+    position: absolute;
+    width: 110px;
+    height: 32px;
+    border-radius: 40px;
+    background: rgba(255, 253, 244, 0.85);
+    animation: cloud-drift 30s linear infinite alternate;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    bottom: 10px;
+    border-radius: 50%;
+    background: inherit;
+}
+
+.cloud::before {
+    left: 18px;
+    width: 43px;
+    height: 43px;
+}
+
+.cloud::after {
+    left: 48px;
+    width: 34px;
+    height: 34px;
+}
+
+.cloud-one {
+    top: 110px;
+    left: 9%;
+}
+
+.cloud-two {
+    top: 210px;
+    left: 58%;
+    transform: scale(.7);
+    opacity: .75;
+    animation-delay: -12s;
+}
+
+@keyframes cloud-drift {
+    from {
+        translate: -15px 0;
+    }
+    to {
+        translate: 65px 10px;
+    }
+}
+
+/* Rolling hills */
+
+.hill {
+    position: absolute;
+    width: 125%;
+    left: -12%;
+    border-radius: 50% 50% 0 0;
+}
+
+.hill-back {
+    height: 280px;
+    bottom: -125px;
+    background: #bfd5a1;
+    transform: rotate(-4deg);
+    animation: hill-back 9s ease-in-out infinite alternate;
+}
+
+.hill-front {
+    height: 235px;
+    bottom: -155px;
+    left: -5%;
+    width: 115%;
+    background: linear-gradient(
+        120deg,
+        #91b77e,
+        #b6cd8b
+    );
+    transform: rotate(3deg);
+    animation: hill-front 11s ease-in-out infinite alternate;
+}
+
+@keyframes hill-back {
+    to { transform: translateX(14px) rotate(-2deg); }
+}
+
+@keyframes hill-front {
+    to { transform: translateX(-12px) rotate(2deg); }
+}
+
+/* Little storybook cottage */
+
+.cottage {
+    position: absolute;
+    bottom: 76px;
+    right: 13%;
+    width: 92px;
+    animation: cottage-float 5s ease-in-out infinite alternate;
+}
+
+.cottage-roof {
+    position: relative;
+    z-index: 1;
+    width: 105px;
+    height: 45px;
+    left: -7px;
+    background: #b86e57;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.cottage-body {
+    position: relative;
+    width: 82px;
+    height: 64px;
+    margin: -1px auto 0;
+    background: #fff0ce;
+    border: 2px solid #e7c69b;
+    border-top: 0;
+}
+
+.cottage-window {
+    position: absolute;
+    top: 13px;
+    left: 9px;
+    width: 19px;
+    height: 21px;
+    background: #9ccbd0;
+    border: 3px solid #fffaf0;
+    box-shadow: inset 0 0 0 1px #d4a780;
+}
+
+.cottage-door {
+    position: absolute;
+    bottom: 0;
+    right: 11px;
+    width: 20px;
+    height: 35px;
+    background: #b87d58;
+    border-radius: 8px 8px 0 0;
+}
+
+@keyframes cottage-float {
+    to { transform: translateY(-5px); }
+}
+
+/* Flowers */
+
+.flowers {
+    position: absolute;
+    bottom: 23px;
+    color: #fff4d0;
+    font-size: 23px;
+    letter-spacing: 9px;
+    text-shadow: 0 2px 4px #65874b50;
+    animation: flower-sway 4s ease-in-out infinite alternate;
+}
+
+.flowers-one {
+    left: 7%;
+}
+
+.flowers-two {
+    right: 9%;
+    animation-delay: -2s;
+}
+
+@keyframes flower-sway {
+    to { transform: rotate(5deg) translateY(-4px); }
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.navbar {
+    position: sticky;
+    top: 12px;
+    z-index: 10;
+    width: min(1080px, calc(100% - 36px));
+    min-height: 66px;
+    margin: 12px auto 0;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: rgba(255, 253, 248, .88);
+    border: 1px solid #ffffffc9;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px #66563a12;
+    backdrop-filter: blur(14px);
+}
+
+.brand {
+    color: var(--forest);
+    font-weight: 850;
+    font-size: 1rem;
+    letter-spacing: -.3px;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-links a {
+    padding: 10px 15px;
+    border-radius: 30px;
+    color: #687a68;
+    font-size: .84rem;
+    font-weight: 700;
+    transition: background .25s, color .25s, transform .25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: white;
+    background: var(--green);
+}
+
+.nav-links a:hover {
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   MAIN CONTENT AND CARD
+========================================= */
+
+.page-content {
+    width: 100%;
+    padding: 35px 18px 90px;
+}
+
+.welcome-card {
+    position: relative;
+    width: min(650px, 100%);
+    margin: 0 auto;
+    padding: 35px 39px 22px;
+    border-radius: 28px;
+    background: var(--paper);
+    border: 1px solid #ffffff;
+    box-shadow:
+        0 25px 70px #5c704023,
+        0 5px 15px #5c704012;
+    animation: card-enter .8s cubic-bezier(.2,.7,.2,1) both;
+}
+
+@keyframes card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.welcome-label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    color: var(--green);
+    font-size: .68rem;
+    font-weight: 850;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #88ad71;
+    box-shadow: 0 0 0 4px #88ad711e;
+    animation: dot-pulse 2s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+    50% { box-shadow: 0 0 0 7px #88ad710b; }
+}
+
+.welcome-card h1 {
+    margin-top: 18px;
+    color: var(--forest);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.1rem, 5vw, 3.2rem);
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+    text-align: center;
+}
+
+.welcome-card h1 span {
+    display: block;
+    color: var(--coral);
+    font-style: italic;
+}
+
+.tagline {
+    max-width: 390px;
+    margin: 15px auto 0;
+    color: var(--muted);
+    font-size: .94rem;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 25px;
+}
+
+.primary-button,
+.secondary-button {
+    min-height: 46px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 21px;
+    border-radius: 30px;
+    font-size: .87rem;
+    font-weight: 750;
+    transition: transform .25s, box-shadow .25s, background .25s;
+}
+
+.primary-button {
+    color: white;
+    background: var(--green);
+    box-shadow: 0 7px 16px #547c5530;
+}
+
+.primary-button span {
+    font-size: 1.1rem;
+    transition: transform .25s;
+}
+
+.primary-button:hover {
+    background: var(--forest);
+    transform: translateY(-3px);
+    box-shadow: 0 11px 22px #547c553b;
+}
+
+.primary-button:hover span {
+    transform: translateX(4px);
+}
+
+.secondary-button {
+    color: var(--forest);
+    background: #f6f0e4;
+    border: 1px solid #eee5d5;
+}
+
+.secondary-button:hover {
+    transform: translateY(-3px);
+    background: #efe7d5;
+}
+
+.divider {
+    height: 1px;
+    margin: 29px 0 24px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--line),
+        transparent
+    );
+}
+
+/* =========================================
+   ABOUT SECTION
+========================================= */
+
+.section-label {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: var(--coral);
+    font-size: .67rem;
+    font-weight: 850;
+    letter-spacing: 1.8px;
+}
+
+.about-section h2,
+.guide-section h2 {
+    color: var(--forest);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.45rem;
+    line-height: 1.35;
+}
+
+.about-section p {
+    margin-top: 11px;
+    color: #697b6c;
+    font-size: .88rem;
+    line-height: 1.85;
+}
+
+/* =========================================
+   GETTING STARTED STEPS
+========================================= */
+
+.guide-section {
+    margin-top: 28px;
+}
+
+.steps {
+    display: grid;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px;
+    border: 1px solid #eeeade;
+    border-radius: 15px;
+    background: #fffdf8;
+    transition: transform .25s, background .25s, box-shadow .25s;
+}
+
+.step:hover {
+    transform: translateX(4px);
+    background: #f8f6eb;
+    box-shadow: 0 5px 15px #506a3810;
+}
+
+.step-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 41px;
+    height: 41px;
+    border-radius: 13px;
+    color: #fff;
+    background: #7e9e70;
+    font-size: .78rem;
+    font-weight: 850;
+}
+
+.step:nth-child(2) .step-icon {
+    background: #d99a76;
+}
+
+.step:nth-child(3) .step-icon {
+    background: #d4ae59;
+}
+
+.step h3 {
+    color: var(--forest);
+    font-size: .9rem;
+    margin-bottom: 4px;
+}
+
+.step p {
+    color: var(--muted);
+    font-size: .79rem;
+    line-height: 1.6;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    margin-top: 23px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: #8a9988;
+    font-size: .74rem;
+    text-align: center;
+}
+
+.footer span {
+    color: var(--coral);
+    padding-left: 4px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (min-width: 1000px) {
+    .page-content {
+        padding-top: 42px;
+    }
+
+    .welcome-card {
+        padding: 40px 44px 23px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        width: calc(100% - 20px);
+        min-height: 58px;
+        padding: 10px 12px;
+        gap: 6px;
+        border-radius: 16px;
+    }
+
+    .brand {
+        font-size: .83rem;
+    }
+
+    .nav-links {
+        gap: 0;
+    }
+
+    .nav-links a {
+        padding: 9px 8px;
+        font-size: .71rem;
+    }
+
+    .page-content {
+        padding: 26px 12px 65px;
+    }
+
+    .welcome-card {
+        padding: 28px 19px 19px;
+        border-radius: 23px;
+    }
+
+    .welcome-card h1 {
+        font-size: clamp(2rem, 8vw, 2.6rem);
+        letter-spacing: -1px;
+    }
+
+    .tagline {
+        font-size: .85rem;
+    }
+
+    .about-section h2,
+    .guide-section h2 {
+        font-size: 1.28rem;
+    }
+
+    .sun {
+        top: 150px;
+        right: 5%;
+        width: 68px;
+    }
+
+    .cottage {
+        right: 5%;
+        bottom: 48px;
+        transform: scale(.75);
+        transform-origin: bottom right;
+    }
+
+    .flowers {
+        font-size: 17px;
+        letter-spacing: 4px;
+    }
+}
+
+@media (max-width: 380px) {
+    .brand {
+        font-size: .74rem;
+    }
+
+    .nav-links a {
+        padding: 8px 6px;
+        font-size: .66rem;
+    }
+
+    .welcome-card {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+    .button-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .primary-button,
+    .secondary-button {
+        width: 100%;
+    }
+}
+
+/* Accessibility: respect reduced-motion settings */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

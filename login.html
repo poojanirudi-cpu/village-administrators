@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | The Village Administrator</title>
+
+    <link rel="stylesheet" href="login.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Animated Village Background -->
+    <div class="background-decoration" aria-hidden="true">
+        <div class="sun"></div>
+
+        <div class="cloud cloud-one">☁</div>
+        <div class="cloud cloud-two">☁</div>
+
+        <div class="hill hill-one"></div>
+        <div class="hill hill-two"></div>
+
+        
+
+        <div class="leaf leaf-one">🍃</div>
+        <div class="leaf leaf-two">🍂</div>
+        <div class="leaf leaf-three">🌿</div>
+
+        <div class="particles">
+            <span class="particle p1"></span>
+            <span class="particle p2"></span>
+            <span class="particle p3"></span>
+            <span class="particle p4"></span>
+            <span class="particle p5"></span>
+            <span class="particle p6"></span>
+            <span class="particle p7"></span>
+            <span class="particle p8"></span>
+        </div>
+
+        <div class="firefly f1"></div>
+        <div class="firefly f2"></div>
+        <div class="firefly f3"></div>
+
+        <div class="butterfly butterfly-one">🦋</div>
+        <div class="butterfly butterfly-two">🦋</div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="index.html">
+            <i class="fas fa-house"></i> Home
+        </a>
+
+        <a href="signup.html">
+            <i class="fas fa-user-plus"></i> Sign Up
+        </a>
+
+        <a href="login.html" class="active">
+            <i class="fas fa-right-to-bracket"></i> Login
+        </a>
+
+      
+    </nav>
+
+    <!-- Login Page -->
+    <main class="login-wrapper">
+
+        <header class="page-heading">
+            <div class="heading-icon">
+                <i class="fas fa-leaf"></i>
+            </div>
+
+            <h1>Welcome Back</h1>
+
+            <p>Your Voice, Your Village, Your Community</p>
+        </header>
+
+        <!-- Login Card -->
+        <section class="login-card">
+
+            <div class="user-icon">
+                <i class="fas fa-user"></i>
+            </div>
+
+            <h2>Resident Login</h2>
+
+            <p class="card-description">
+                Login to access your village services
+            </p>
+
+            <!-- Login Form -->
+            <form action="login.php" method="POST" class="login-form">
+
+                <!-- Email Address -->
+                <div class="input-group">
+                    <i class="fas fa-envelope input-icon"></i>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Email ID"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <!-- Password -->
+                <div class="input-group">
+                    <i class="fas fa-lock input-icon"></i>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Password"
+                        autocomplete="current-password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        onclick="togglePassword()"
+                        aria-label="Show password">
+
+                        <i class="fas fa-eye" id="eyeIcon"></i>
+                    </button>
+                </div>
+
+                <!-- Remember Me and Forgot Password -->
+                <div class="login-options">
+
+                    <label class="remember-option">
+                        <input
+                            type="checkbox"
+                            name="remember"
+                            value="1">
+
+                        <span>Remember me</span>
+                    </label>
+
+                    <a href="forgot_password.php" class="forgot-link">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+                <!-- Login Button -->
+                <button
+                    type="submit"
+                    name="login"
+                    value="1"
+                    class="login-btn">
+
+                    <i class="fas fa-right-to-bracket"></i>
+                    Login
+                </button>
+
+            </form>
+
+            <!-- Registration Link -->
+            <div class="signup-link">
+                Don't have an account?
+                <a href="signup.html">Create an account</a>
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <i class="fas fa-leaf"></i>
+            The Village Administrator
+            <span>•</span>
+            Community Portal
+        </footer>
+
+    </main>
+
+    <!-- Password Visibility -->
+    <script>
+        function togglePassword() {
+            const passwordInput =
+                document.getElementById("password");
+
+            const eyeIcon =
+                document.getElementById("eyeIcon");
+
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                eyeIcon.classList.replace("fa-eye", "fa-eye-slash");
+            } else {
+                passwordInput.type = "password";
+                eyeIcon.classList.replace("fa-eye-slash", "fa-eye");
+            }
+        }
+    </script>
+
+</body>
+</html>
+```
+

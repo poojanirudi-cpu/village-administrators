@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Community Finance | The Village Administrator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="usercommunityfund.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-inner">
+
+        <div class="brand">
+            <div class="brand-icon">₹</div>
+            <div>
+                <h1>Community Finance</h1>
+                <p>THE VILLAGE ADMINISTRATOR</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#donations">Donation Drives</a>
+            <a href="#transactions">Transactions</a>
+            <button id="adminToggle" class="admin-btn">
+                Admin: Off
+            </button>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">TOGETHER WE CAN MAKE A DIFFERENCE</span>
+
+            <h2>
+                Every Contribution<br>
+                <span>Builds a Better Village.</span>
+            </h2>
+
+            <p>
+                Support our village development initiatives.
+                Your contribution helps create a healthier,
+                safer and happier community.
+            </p>
+
+            <a href="#donations" class="hero-btn">
+                Explore Donation Drives
+                <span>→</span>
+            </a>
+
+        </div>
+
+        <div class="hero-stats">
+
+            <div>
+                <strong id="heroTotal">₹0</strong>
+                <span>Total Contributions</span>
+            </div>
+
+            <div>
+                <strong id="heroDonors">0</strong>
+                <span>Community Contributions</span>
+            </div>
+
+            <div>
+                <strong id="heroDrives">4</strong>
+                <span>Active Initiatives</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PIGGY BANK SECTION -->
+
+    <section class="savings-section">
+
+        <div class="section-heading">
+            <span class="eyebrow">OUR COMMUNITY SAVINGS</span>
+
+            <h2>Small Contributions, <span>Big Changes.</span></h2>
+
+            <p>
+                Every rupee matters. Watch our community fund grow
+                with every contribution.
+            </p>
+        </div>
+
+        <div class="piggy-container">
+
+            <div class="floating-coin coin-one">₹</div>
+            <div class="floating-coin coin-two">₹</div>
+            <div class="floating-coin coin-three">₹</div>
+            <div class="floating-coin coin-four">₹</div>
+            <div class="floating-coin coin-five">₹</div>
+            <div class="floating-coin coin-six">₹</div>
+
+            <div class="piggy-glow"></div>
+
+            <svg class="piggy" viewBox="0 0 440 330"
+                 role="img"
+                 aria-label="Pink piggy bank with community savings">
+
+                <defs>
+                    <linearGradient id="pigColor" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#FFD9D0"/>
+                        <stop offset="100%" stop-color="#DB9C97"/>
+                    </linearGradient>
+
+                    <linearGradient id="coinColor" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#FFE9A4"/>
+                        <stop offset="100%" stop-color="#C89734"/>
+                    </linearGradient>
+
+                    <clipPath id="pigClip">
+                        <ellipse cx="215" cy="185" rx="137" ry="92"/>
+                    </clipPath>
+                </defs>
+
+                <!-- Shadow -->
+                <ellipse cx="220" cy="292" rx="130" ry="13"
+                         fill="#9B8D70" opacity=".15"/>
+
+                <!-- Tail -->
+                <path d="M82 178 C40 155 48 218 72 199
+                         C94 183 52 170 62 197"
+                      fill="none" stroke="#C77E7A"
+                      stroke-width="7" stroke-linecap="round"/>
+
+                <!-- Legs -->
+                <rect x="123" y="242" width="40" height="44"
+                      rx="14" fill="#D99D97"/>
+
+                <rect x="264" y="242" width="40" height="44"
+                      rx="14" fill="#D99D97"/>
+
+                <!-- Ears -->
+                <path d="M111 121 L95 59 Q94 47 107 57 L154 108Z"
+                      fill="#D99D97"/>
+
+                <path d="M283 108 L325 58 Q337 47 335 65 L326 130Z"
+                      fill="#D99D97"/>
+
+                <!-- Main body -->
+                <ellipse cx="215" cy="185" rx="137" ry="92"
+                         fill="url(#pigColor)"/>
+
+                <!-- Belly fill -->
+                <g clip-path="url(#pigClip)">
+                    <rect id="pigFill" x="70" y="105"
+                          width="290" height="175"
+                          fill="#C88A54"
+                          opacity=".72"
+                          transform="translate(0 175)"/>
+
+                    <path d="M75 190 Q145 175 210 190 T355 190"
+                          fill="none" stroke="#FFE4A3"
+                          stroke-width="3" opacity=".5"/>
+                </g>
+
+                <!-- Snout -->
+                <ellipse cx="344" cy="185" rx="32" ry="25"
+                         fill="#D78D87"/>
+
+                <ellipse cx="334" cy="184" rx="4" ry="7"
+                         fill="#905C59"/>
+
+                <ellipse cx="353" cy="184" rx="4" ry="7"
+                         fill="#905C59"/>
+
+                <!-- Eye -->
+                <circle cx="300" cy="151" r="6" fill="#493633"/>
+
+                <!-- Coin slot -->
+                <rect x="184" y="92" width="66" height="10"
+                      rx="5" fill="#9C655D"/>
+
+                <!-- Progress text -->
+                <text id="pigPercentage" x="215" y="194"
+                      text-anchor="middle"
+                      font-size="31"
+                      font-weight="800"
+                      fill="#493633">0%</text>
+
+                <text x="215" y="218"
+                      text-anchor="middle"
+                      font-size="11"
+                      fill="#493633">
+                    COMMUNITY FUND
+                </text>
+
+                <!-- Decorative coin -->
+                <circle cx="215" cy="52" r="23"
+                        fill="url(#coinColor)"
+                        stroke="#B88628" stroke-width="2"/>
+
+                <text x="215" y="60"
+                      text-anchor="middle"
+                      font-size="22"
+                      font-weight="bold"
+                      fill="#94651B">₹</text>
+
+            </svg>
+
+            <div class="piggy-caption">
+                <span>Our Growing Community Fund</span>
+                <strong id="piggyTotal">₹0</strong>
+                <small>Collected so far</small>
+            </div>
+
+        </div>
+
+        <div class="progress-card">
+
+            <div class="progress-info">
+                <span>Overall community fundraising progress</span>
+                <strong id="overallPercent">0%</strong>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="overallProgress"></div>
+            </div>
+
+            <div class="progress-footer">
+                <span id="progressRaised">₹0 raised</span>
+                <span id="progressTarget">₹2,00,000 target</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DONATION PURPOSES -->
+
+    <section class="donations-section" id="donations">
+
+        <div class="section-heading">
+            <span class="eyebrow">CHOOSE YOUR CAUSE</span>
+
+            <h2>Where Would You Like <span>To Contribute?</span></h2>
+
+            <p>
+                Select a community initiative and help us make it happen.
+            </p>
+        </div>
+
+        <div class="donation-grid" id="donationGrid">
+
+            <!-- Generated by JavaScript -->
+
+        </div>
+
+    </section>
+
+
+    <!-- TRANSACTION HISTORY -->
+
+    <section class="transactions-section" id="transactions">
+
+        <div class="section-heading">
+            <span class="eyebrow">FINANCIAL TRANSPARENCY</span>
+
+            <h2>Community <span>Transactions</span></h2>
+
+            <p>
+                View the contribution records and track payment status.
+            </p>
+        </div>
+
+        <div class="transaction-summary">
+
+            <div class="summary-card">
+                <span>Total Transactions</span>
+                <strong id="totalTransactions">0</strong>
+            </div>
+
+            <div class="summary-card">
+                <span>Total Contributions</span>
+                <strong id="totalTransactionAmount">₹0</strong>
+            </div>
+
+            <div class="summary-card">
+                <span>Pending Verification</span>
+                <strong id="pendingCount">0</strong>
+            </div>
+
+        </div>
+
+        <div class="transaction-tools">
+
+            <input type="search"
+                   id="transactionSearch"
+                   placeholder="Search contributor or transaction ID...">
+
+            <select id="transactionFilter">
+                <option value="all">All Transactions</option>
+                <option value="pending">Pending</option>
+                <option value="verified">Verified</option>
+            </select>
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Donation Purpose</th>
+                        <th>Contributor</th>
+                        <th>Payment Method</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="transactionBody">
+                    <tr>
+                        <td colspan="7" class="empty">
+                            No contributions recorded yet.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="disclaimer">
+            Educational demonstration only. Transactions are stored in
+            this browser and are not independently verified by a bank
+            or payment gateway.
+        </p>
+
+    </section>
+
+</main>
+
+
+<!-- CONTRIBUTION MODAL -->
+
+<dialog id="paymentDialog">
+
+    <form id="paymentForm">
+
+        <div class="modal-heading">
+
+            <div>
+                <span class="eyebrow">SUPPORT OUR COMMUNITY</span>
+                <h2>Make a Contribution</h2>
+            </div>
+
+            <button type="button" class="close-btn"
+                    id="closePayment">×</button>
+
+        </div>
+
+        <div class="selected-cause">
+
+            <span>YOUR SELECTED INITIATIVE</span>
+
+            <h3 id="selectedCause">Community Development</h3>
+
+            <p id="selectedDescription"></p>
+
+        </div>
+
+        <label class="form-label">
+            Your Name
+            <input type="text" name="name"
+                   maxlength="60" required
+                   placeholder="Enter your full name">
+        </label>
+
+        <label class="anonymous-check">
+            <input type="checkbox" name="anonymous">
+            Contribute anonymously
+        </label>
+
+        <div class="form-label">
+            Contribution Amount
+        </div>
+
+        <div class="amount-options">
+            <button type="button" data-amount="100">₹100</button>
+            <button type="button" data-amount="500">₹500</button>
+            <button type="button" data-amount="1000">₹1,000</button>
+            <button type="button" data-amount="2000">₹2,000</button>
+        </div>
+
+        <label class="form-label">
+            Enter Custom Amount (₹)
+            <input type="number" name="amount"
+                   min="1" max="1000000"
+                   step="1" required
+                   placeholder="Enter amount">
+        </label>
+
+        <div class="form-label">Select Payment Method</div>
+
+        <div class="payment-methods">
+
+            <label class="payment-option">
+                <input type="radio" name="method"
+                       value="gpay" checked>
+
+                <span class="payment-logo gpay-logo">G</span>
+
+                <span>
+                    <strong>Google Pay</strong>
+                    <small>UPI payment</small>
+                </span>
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="method"
+                       value="phonepe">
+
+                <span class="payment-logo phonepe-logo">P</span>
+
+                <span>
+                    <strong>PhonePe</strong>
+                    <small>UPI payment</small>
+                </span>
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="method"
+                       value="paytm">
+
+                <span class="payment-logo paytm-logo">Pay</span>
+
+                <span>
+                    <strong>Paytm</strong>
+                    <small>UPI payment</small>
+                </span>
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="method"
+                       value="bhim">
+
+                <span class="payment-logo bhim-logo">BH</span>
+
+                <span>
+                    <strong>BHIM UPI</strong>
+                    <small>UPI payment</small>
+                </span>
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="method"
+                       value="bank">
+
+                <span class="payment-logo bank-logo">₹</span>
+
+                <span>
+                    <strong>Bank Transfer</strong>
+                    <small>Bank transaction</small>
+                </span>
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="method"
+                       value="cash">
+
+                <span class="payment-logo cash-logo">₹</span>
+
+                <span>
+                    <strong>Cash</strong>
+                    <small>Direct contribution</small>
+                </span>
+            </label>
+
+        </div>
+
+        <label class="form-label" id="referenceLabel">
+            Transaction Reference (Optional for demo)
+            <input type="text" name="reference"
+                   maxlength="40"
+                   placeholder="Enter UTR / reference number">
+        </label>
+
+        <div class="payment-notice">
+            <strong>Secure demonstration</strong>
+            <p>
+                This college project records simulated contributions.
+                No real payment is processed through this form.
+            </p>
+        </div>
+
+        <button type="submit" class="contribute-submit">
+            Record My Contribution →
+        </button>
+
+    </form>
+
+</dialog>
+
+
+<div id="toast" class="toast"></div>
+
+<div id="moneyRain" class="money-rain"
+     aria-hidden="true"></div>
+
+<script src="usercommunityfund.js"></script>
+
+</body>
+</html>
