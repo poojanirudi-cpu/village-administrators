@@ -577,7 +577,7 @@ body {
 ========================================================= */
 
 .card {
-    width: min(610px, 90%);
+    width: min(800px, 95%);
     margin: 94px auto 30px;
     padding: 23px 25px;
     position: relative;
