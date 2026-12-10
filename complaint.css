@@ -712,3 +712,42 @@ body {
     }
 
 }
+
+
+
+
+
+/* ============================================
+   DELETE COLUMN
+============================================ */
+
+#recordsTable th:last-child,
+#recordsTable td:last-child {
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+    width: 75px;
+}
+
+/* DELETE ICON */
+
+.delete-btn {
+    background: transparent;
+    border: none;
+    color: #d93636;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 5px 10px;
+    transition: all 0.25s ease;
+}
+
+.delete-btn:hover {
+    color: #a51f2b;
+    transform: scale(1.2);
+}
+
+.delete-btn:focus-visible {
+    outline: 2px solid #d93636;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
